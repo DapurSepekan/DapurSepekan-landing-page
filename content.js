@@ -1,19 +1,9 @@
 /**
  * ============================================================
  *  DAPUR SEPEKAN — PUSAT KONTEN
- *  File ini berisi SEMUA teks dan konten yang bisa kamu ubah.
- *  Kamu TIDAK perlu mengedit file lain untuk mengubah teks.
+ *  Semua teks, data paket, USP, langkah cara kerja, FAQ, dan
+ *  path gambar dikelola secara terpusat di file ini.
  * ============================================================
- *
- *  CARA MENGEDIT:
- *  1. Cari bagian yang ingin diubah (gunakan Ctrl+F / Cmd+F)
- *  2. Ganti teks di antara tanda kutip: "teks lama" → "teks baru"
- *  3. Simpan file (Ctrl+S / Cmd+S)
- *  4. Refresh browser untuk melihat perubahan
- *
- *  PERHATIAN:
- *  - Jangan menghapus tanda kutip (""), koma (,), atau kurung kurawal ({})
- *  - Jangan mengubah nama variabel (bagian sebelum titik dua :)
  */
 
 const CONTENT = {
@@ -24,20 +14,17 @@ const CONTENT = {
   brand: {
     name: "Dapur Sepekan",
     tagline: "Your Family Weekly Home-Cooked Meal Solution.",
-    description: "Solusi makanan rumahan mingguan untuk keluarga yang menginginkan makanan praktis, bervariasi, dan tetap terjaga kualitasnya. Hadirkan pengalaman seperti memiliki home chef pribadi, tanpa repot berbelanja dan memasak setiap hari.",
-
-    // --- Instagram ---
-    // Ganti "@dapursepekan" dengan username Instagram resmi setelah tersedia
+    description:
+      "Solusi makanan rumahan mingguan untuk keluarga urban yang sibuk. Praktis, higienis, dan bergizi.",
     instagram: "@dapursepekan",
     instagramUrl: "https://instagram.com/dapursepekan",
-
-    // --- Email ---
-    // Ganti dengan email resmi jika sudah ada
+    facebook: "@dapursepekan",
+    facebookUrl: "https://facebook.com/dapursepekan",
     email: "dsepekan@gmail.com",
   },
 
   // ============================================================
-  //  NAVBAR
+  //  NAVBAR (Centered Links)
   // ============================================================
   navbar: {
     menuItems: [
@@ -46,349 +33,345 @@ const CONTENT = {
       { label: "Paket",      href: "#paket" },
       { label: "FAQ",        href: "#faq" },
     ],
-    ctaButton: "Daftar Early Access",
+    ctaButton: "Daftar Sekarang",
+    ctaHref: "#area-layanan",
   },
 
   // ============================================================
-  //  HERO SECTION
+  //  HERO SECTION — Teks HTML/CSS Tajam di atas Foto Bersih
   // ============================================================
   hero: {
-    badge: "Coming Soon",
-
-    // Kalimat pembuka kecil di atas headline (warna oranye, huruf kapital)
+    image: "assets/hero-dapur-sepekan.jpg",
+    imageAlt:
+      "Dapur Sepekan — Paket langganan lauk rumahan siap saji dalam kemasan vakum dan cooler box di meja dapur.",
+    badge: "COMING SOON",
     eyebrow: "YOUR FAMILY HOME-COOKED MEAL SOLUTION",
-
-    // Kalimat pengenalan brand — tampil di atas headline utama
-    intro: "Kenalan yuk dengan Dapur Sepekan!",
-
-    // Headline utama — dua baris sesuai referensi
-    headlineLine1: "A NEW WAY TO ENJOY",        // navy, Fredoka One, besar
-    headlineLine2: "FAMILY MEALS!",             // oranye, Fredoka One, underline
-
-    // Sub-headline bold di bawah headline
+    headlineLine1: "A NEW WAY TO",
+    headlineLine2: "ENJOY",
+    headlineLine3: "FAMILY MEALS!",
     subhead: "Stress Setiap Hari Mikirin Menu? Saatnya Punya Solusi!",
+    intro: "Kenalan yuk dengan Dapur Sepekan!",
+    description:
+      "Solusi family meal prep mingguan dengan pilihan porsi yang beragam dan fleksibel, mudah disimpan dan disajikan kapan saja. Serasa punya home chef sendiri!",
+    ctaLabel: "Daftar menjadi yang pertama!",
+    ctaLink: "#area-layanan",
+  },
 
-    // Deskripsi paragraf
-    description: "Solusi family meal prep mingguan dengan pilihan porsi yang beragam dan fleksibel, mudah disimpan dan disajikan kapan saja. Serasa punya home chef sendiri!",
+  // ============================================================
+  //  UNIQUE SELLING POINT (USP) — 3 Kiri + Produk Tengah + 3 Kanan
+  // ============================================================
+  usp: {
+    headlineLine1: "Mengatur Menu Keluarga Setiap Hari",
+    headlineLine2: "Memang Nggak Selalu Mudah!",
+    productImage: "assets/usp-product.png",
+    productImageAlt: "Paket Solo Dapur Sepekan — Garlic Asian Beef dengan sajian nasi hangat",
 
-    // ----------------------------------------------------------------
-    // BADGE PRODUK — semua aset sudah tersedia di folder assets/
-    // Logo Halal, MSG Free, dan No Added Preservatives.
-    // Pastikan klaim ini sesuai dengan komposisi produk sebelum publish.
-    // ----------------------------------------------------------------
-    halalLogo: "assets/Halal_Indonesia.svg.png",
-    halalLogoAlt: "Halal Indonesia",
-
-    productBadges: [
-      { type: "halal",  label: "HALAL",  sublabel: "INDONESIA",        img: "assets/Halal_Indonesia.svg.png", imgAlt: "Halal Indonesia" },
-      { type: "img",    label: "Tanpa MSG",   sublabel: "",             img: "assets/logo msg.png",           imgAlt: "Tanpa MSG"       },
-      { type: "img",    label: "Tanpa Bahan Pengawet", sublabel: "",    img: "assets/pengawet.png",           imgAlt: "Tanpa Bahan Pengawet" },
+    leftItems: [
+      {
+        iconId: "usp-work-meal",
+        animClass: "usp-icon--float",
+        title: "SIBUK BEKERJA, BINGUNG MENYIAPKAN MENU SEHAT?",
+        description:
+          "Hadir dengan pilihan menu rumahan bergizi untuk membantu keluarga sibuk tetap makan sehat setiap hari kerja.",
+      },
+      {
+        iconId: "usp-catering-check",
+        animClass: "usp-icon--tilt",
+        title: "KATERING HARIAN BELUM TENTU SESUAI KEBUTUHAN?",
+        description:
+          "Tersedia Paket Solo (1 Pax) hingga Paket Family (4 Pax) dengan durasi fleksibel 1 minggu, 1 bulan, atau 3 bulan.",
+      },
+      {
+        iconId: "usp-menu-board",
+        animClass: "usp-icon--wiggle",
+        title: "INGIN LEBIH BEBAS MEMILIH MENU?",
+        description:
+          "Nikmati kebebasan menentukan variasi lauk rumahan untuk 5 hari seminggu agar makan bersama keluarga tidak bosan.",
+      },
     ],
 
-    // Tombol CTA — teks dan anchor target
-    ctaButton: "Daftar menjadi yang pertama!",
-    ctaLink: "#area-layanan",   // Lead Form Early Access
-
-    // Gambar produk (kanan hero) — masukkan file PNG transparan ke assets/
-    productImage: "assets/hero-product.png",
-    productImageAlt: "Produk paket makanan Dapur Sepekan",
-
-    // Background dapur — diatur via CSS .hero__bg (bukan via JS)
-    // Lihat komentar di style.css untuk cara mengaktifkan background-image
-  },   // ← penutup hero:
+    rightItems: [
+      {
+        iconId: "usp-vacuum-lock",
+        animClass: "usp-icon--float-lock",
+        title: "KEMASAN VAKUM HIGIENIS",
+        description:
+          "Dikemas kedap udara dalam format Chilled atau Frozen agar kualitas, rasa, dan kesegaran makanan tetap terjaga.",
+      },
+      {
+        iconId: "usp-warm-pot",
+        animClass: "usp-icon--steam",
+        title: "PRAKTIS TINGGAL HANGATKAN",
+        description:
+          "Lauk siap saji yang mudah disimpan dan dihangatkan kapan saja dalam hitungan menit, serasa punya home chef sendiri.",
+      },
+      {
+        iconId: "usp-wallet-save",
+        animClass: "usp-icon--pulse",
+        title: "HEMAT WAKTU & BIAYA",
+        description:
+          "Bebas repot belanja harian dan memotong bahan, lebih efisien untuk rutinitas dibanding jajan atau makan di luar.",
+      },
+    ],
+  },
 
   // ============================================================
-  //  LEAD FORM — data untuk s5-early-access-form di #area-layanan
+  //  PILIHAN PAKET — 6 Kartu Sticky Horizontal Scroll (01–06)
   // ============================================================
-  form: {
-    title: "Daftar Menjadi yang Pertama",
-    subtitle: "Daftarkan diri kamu dan dapatkan informasi launching serta penawaran eksklusif early access.",
+  packages: {
+    eyebrow: "Pilihan Paket",
+    title: "Pilih Paket yang Tepat untuk Keluarga Kamu",
+    subtitle: "5 variasi menu per minggu · Format Chilled & Frozen · Dikirim langsung ke rumah",
+    referencePrice: "Rp37.500",
+    ctaLabel: "Pilih Paket Ini",
+    ctaLink: "#area-layanan",
 
-    namePlaceholder: "Nama lengkap kamu",
-    nameLabel: "Nama",
-    instagramPlaceholder: "@username_instagram",
-    instagramLabel: "Username Instagram",
+    items: [
+      {
+        number: "01",
+        id: "solo-1w",
+        category: "Paket Solo",
+        paxBadge: "1 Pax · per hari",
+        title: "Paket Solo – 1 Minggu",
+        duration: "1 Minggu",
+        priceStrike: null,
+        pricePerPax: "Rp37.500",
+        priceTotal: "Rp187.500",
+        isPopular: false,
+        image: "assets/paket-solo-1m.jpg",
+        imageAlt: "Paket Solo 1 Minggu (1 Pax) Dapur Sepekan",
+        description:
+          "Cocok untuk kamu yang ingin mencoba Dapur Sepekan selama satu minggu penuh tanpa komitmen jangka panjang.",
+        benefits: [
+          "1 porsi per hari · 5 variasi menu per minggu",
+          "Tanpa komitmen jangka panjang",
+          "Variasi menu harian rumahan",
+        ],
+      },
+      {
+        number: "02",
+        id: "solo-1m",
+        category: "Paket Solo",
+        paxBadge: "1 Pax · per hari",
+        title: "Paket Solo – 1 Bulan",
+        duration: "1 Bulan",
+        priceStrike: "Rp37.500",
+        pricePerPax: "Rp35.000",
+        priceTotal: "Rp700.000",
+        isPopular: false,
+        image: "assets/paket-solo-1b.jpg",
+        imageAlt: "Paket Solo 1 Bulan (1 Pax) Dapur Sepekan",
+        description:
+          "Hemat lebih banyak dengan berlangganan sebulan penuh. Praktis untuk rutinitas kerja harian kamu.",
+        benefits: [
+          "1 porsi per hari · 5 variasi menu per minggu",
+          "Lebih hemat dari paket mingguan",
+          "Variasi menu mingguan berganti",
+        ],
+      },
+      {
+        number: "03",
+        id: "solo-3m",
+        category: "Paket Solo",
+        paxBadge: "1 Pax · per hari",
+        title: "Paket Solo – 3 Bulan",
+        duration: "3 Bulan",
+        priceStrike: "Rp37.500",
+        pricePerPax: "Rp32.500",
+        priceTotal: "Rp1.950.000",
+        isPopular: true,
+        image: "assets/paket-solo-3b.jpg",
+        imageAlt: "Paket Solo 3 Bulan (1 Pax) Dapur Sepekan — Terpopuler",
+        description:
+          "Harga terbaik untuk kamu yang sudah yakin dengan gaya hidup meal prep mingguan yang praktis dan sehat.",
+        benefits: [
+          "1 porsi per hari · 5 variasi menu per minggu",
+          "Harga per porsi paling hemat untuk Solo",
+          "Komitmen terbaik untuk kebiasaan makan sehat",
+        ],
+      },
+      {
+        number: "04",
+        id: "family-1w",
+        category: "Paket Family",
+        paxBadge: "4 Pax · per hari",
+        title: "Paket Family – 1 Minggu",
+        duration: "1 Minggu",
+        priceStrike: "Rp37.500",
+        pricePerPax: "Rp35.000",
+        priceTotal: "Rp700.000",
+        isPopular: false,
+        image: "assets/paket-family-1m.jpg",
+        imageAlt: "Paket Family 1 Minggu (4 Pax) Dapur Sepekan",
+        description:
+          "Paket keluarga mingguan untuk kamu yang baru ingin mencoba layanan Dapur Sepekan bersama seluruh keluarga.",
+        benefits: [
+          "4 porsi per hari · 5 variasi menu per minggu",
+          "Cocok untuk keluarga kecil & urban",
+          "Variasi menu harian disukai semua anggota keluarga",
+        ],
+      },
+      {
+        number: "05",
+        id: "family-1m",
+        category: "Paket Family",
+        paxBadge: "4 Pax · per hari",
+        title: "Paket Family – 1 Bulan",
+        duration: "1 Bulan",
+        priceStrike: "Rp37.500",
+        pricePerPax: "Rp32.500",
+        priceTotal: "Rp2.600.000",
+        isPopular: true,
+        image: "assets/paket-family-1b.jpg",
+        imageAlt: "Paket Family 1 Bulan (4 Pax) Dapur Sepekan — Terpopuler",
+        description:
+          "Pilihan terpopuler untuk keluarga yang menginginkan konsistensi makanan rumahan bergizi setiap pekan.",
+        benefits: [
+          "4 porsi per hari · 5 variasi menu per minggu",
+          "Lebih hemat dari paket mingguan",
+          "Paling banyak dipilih keluarga",
+        ],
+      },
+      {
+        number: "06",
+        id: "family-3m",
+        category: "Paket Family",
+        paxBadge: "4 Pax · per hari",
+        title: "Paket Family – 3 Bulan",
+        duration: "3 Bulan",
+        priceStrike: "Rp37.500",
+        pricePerPax: "Rp30.000",
+        priceTotal: "Rp7.200.000",
+        isPopular: false,
+        image: "assets/paket-family-3b.jpg",
+        imageAlt: "Paket Family 3 Bulan (4 Pax) Dapur Sepekan",
+        description:
+          "Nilai terbaik untuk keluarga yang siap beralih ke solusi makanan rumahan mingguan jangka panjang.",
+        benefits: [
+          "4 porsi per hari · 5 variasi menu per minggu",
+          "Harga per porsi paling hemat (Rp30.000/pax)",
+          "Nilai terbaik untuk kebutuhan makan keluarga",
+        ],
+      },
+    ],
+  },
 
-    submitButton: "Daftar Early Access",
-    submitButtonLoading: "Mengirim...",
+  // ============================================================
+  //  PEMBATAS (Transisi Pilihan Paket -> Cara Kerja)
+  // ============================================================
+  divider: {
+    eyebrow: "LANGKAH BERIKUTNYA",
+    headline: "Sudah Tahu Paket yang Pas?",
+    subtext: "Scroll ke bawah untuk melihat alur pengiriman Dapur Sepekan.",
+  },
 
-    errorName: "Nama tidak boleh kosong.",
-    errorInstagram: "Username Instagram tidak boleh kosong.",
-    errorInstagramFormat: "Masukkan username Instagram yang valid (huruf, angka, titik, atau underscore).",
-    errorSubmit: "Gagal mengirim data. Periksa koneksi internet kamu dan coba lagi.",
+  // ============================================================
+  //  CARA KERJA — Sticky Scrollytelling 4 Langkah
+  // ============================================================
+  howItWorks: {
+    eyebrow: "Cara Kerja",
+    title: "Semudah Ini Menikmati Makanan Rumahan",
+    steps: [
+      {
+        number: "01",
+        iconId: "step-paket",
+        animClass: "step-icon--float",
+        title: "Pilih Paket",
+        description:
+          "Pilih paket yang sesuai dengan kebutuhan keluarga kamu — Paket Solo atau Paket Family, dengan pilihan langganan 1 minggu, 1 bulan, atau 3 bulan.",
+        image: "assets/cara-kerja-1.jpg",
+        imageAlt: "Langkah 1 — Memilih paket langganan Dapur Sepekan melalui ponsel",
+        objectPosition: "50% 68%",
+      },
+      {
+        number: "02",
+        iconId: "step-menu",
+        animClass: "step-icon--flame",
+        title: "Menu Disiapkan",
+        description:
+          "Tim Dapur Sepekan menyiapkan variasi menu rumahan untuk 5 hari dalam seminggu, dirancang untuk memastikan kamu dan keluarga tidak bosan.",
+        image: "assets/cara-kerja-2.jpg",
+        imageAlt: "Langkah 2 — Chef Dapur Sepekan memasak menu rumahan segar",
+        objectPosition: "50% 55%",
+      },
+      {
+        number: "03",
+        iconId: "step-kirim",
+        animClass: "step-icon--drive",
+        title: "Dikirim ke Rumah",
+        description:
+          "Makanan disiapkan dengan format Frozen dan dikirimkan langsung ke rumah kamu dalam kemasan vakum yang terjaga kualitasnya.",
+        image: "assets/cara-kerja-3.jpg",
+        imageAlt: "Langkah 3 — Kurir mengantarkan paket makanan Dapur Sepekan ke rumah",
+        objectPosition: "50% 45%",
+      },
+      {
+        number: "04",
+        iconId: "step-sajian",
+        animClass: "step-icon--steam",
+        title: "Nikmati Bersama Keluarga",
+        description:
+          "Sajikan makanan rumahan lezat untuk keluarga kamu setiap hari, tanpa harus repot berbelanja atau memasak dari nol.",
+        image: "assets/cara-kerja-4.jpg",
+        imageAlt: "Langkah 4 — Keluarga menikmati sajian rumahan hangat bersama di meja makan",
+        objectPosition: "50% 42%",
+      },
+    ],
+  },
 
-    privacyPolicyText: "Dengan mendaftar, kamu menyetujui",
-    privacyPolicyLink: "Kebijakan Privasi",
-    privacyPolicyText2: "kami.",
+  // ============================================================
+  //  FAQ — Pertanyaan & Jawaban Asli Dapur Sepekan
+  // ============================================================
+  faq: {
+    eyebrow: "FAQ",
+    title: "Pertanyaan yang Sering Ditanyakan",
+    subtitle: "Punya pertanyaan lain? Hubungi kami melalui Instagram @dapursepekan.",
+    image: "assets/faq-hidangan.jpg",
+    imageAlt: "Aneka hidangan rumahan Dapur Sepekan tersaji hangat di meja makan keluarga",
+
+    questions: [
+      {
+        question: "Apa itu Dapur Sepekan?",
+        answer:
+          "Dapur Sepekan adalah layanan solusi makanan rumahan mingguan untuk keluarga. Kami menyiapkan menu makanan rumahan yang praktis, bervariasi, dan berkualitas — sehingga kamu tidak perlu lagi repot berbelanja bahan makanan dan memasak setiap hari.",
+      },
+      {
+        question: "Kapan Dapur Sepekan akan launching?",
+        answer:
+          "Dapur Sepekan saat ini sedang dalam tahap persiapan. Kami akan mengumumkan tanggal launching melalui Instagram kami. Daftar Early Access sekarang agar kamu menjadi yang pertama mendapatkan informasi resmi.",
+      },
+      {
+        question: "Apa pilihan durasi langganan yang tersedia?",
+        answer:
+          "Dapur Sepekan menyediakan tiga pilihan durasi langganan: 1 minggu, 1 bulan, dan 3 bulan — tersedia untuk Paket Solo (1 Pax) maupun Paket Family (4 Pax).",
+      },
+      {
+        question: "Berapa menu yang disiapkan per minggu?",
+        answer:
+          "Setiap paket mencakup 5 hari menu per minggu (hari kerja Senin–Jumat). Variasi menu dirancang agar kamu dan keluarga tidak bosan.",
+      },
+      {
+        question: "Di area mana saja Dapur Sepekan melayani pelanggan?",
+        answer:
+          "Saat ini Dapur Sepekan berencana melayani pemesanan di wilayah Tangerang Selatan (Tangsel) dan Gading Serpong. Untuk sementara, layanan kami belum tersedia di luar area tersebut. Kami akan menginformasikan apabila cakupan layanan bertambah.",
+      },
+      {
+        question: "Bagaimana cara mendapatkan informasi saat Dapur Sepekan launching?",
+        answer:
+          "Daftarkan nama dan username Instagram kamu melalui formulir Early Access di halaman ini. Kami akan menghubungi kamu melalui Instagram saat Dapur Sepekan siap launching, termasuk penawaran eksklusif bagi pendaftar awal.",
+      },
+    ],
   },
 
   // ============================================================
   //  THANK YOU POPUP
   // ============================================================
   thankYou: {
-    title: "Terima Kasih! 🎉",
-    message: "Kamu sudah terdaftar sebagai Early Access. Kami akan menghubungi kamu melalui Instagram saat Dapur Sepekan siap launching.",
-    subMessage: "Pantau terus Instagram kami untuk update terbaru.",
+    title: "Terima Kasih!",
+    message:
+      "Kamu sudah terdaftar sebagai Early Access. Kami akan menghubungi kamu melalui Instagram saat Dapur Sepekan siap launching.",
+    subMessage: "Pantau terus Instagram @dapursepekan untuk update terbaru.",
     closeButton: "Tutup",
-  },
-
-  // ============================================================
-  //  TANTANGAN KELUARGA — Section Page 2
-  //  Berisi headline utama + 3 kartu tantangan dengan background gambar.
-  // ============================================================
-  challenges: {
-    title: "Mengatur Menu Keluarga Setiap Hari Memang Nggak Selalu Mudah!",
-
-    items: [
-      {
-        number: "01",
-        image: "assets/busy day.png",
-        title: "Sibuk Bekerja, Bingung Menyiapkan Menu Sehat?",
-        description: "Pagi berangkat kerja, sore pulang kelelahan. Menyiapkan menu makan bergizi untuk seluruh keluarga setiap hari terasa menyita waktu dan tenaga.",
-      },
-      {
-        number: "02",
-        image: "assets/aneka menu.png",
-        title: "Katering Harian Belum Tentu Sesuai Kebutuhan?",
-        description: "Menu katering sering kurang bervariasi, porsi tidak selalu pas, dan belum tentu sesuai dengan selera dan kebutuhan nutrisi keluarga kamu.",
-      },
-      {
-        number: "03",
-        image: "assets/meal prep.png",
-        title: "Ingin Lebih Bebas Memilih Menu?",
-        description: "Setiap keluarga punya selera dan kebutuhan yang berbeda. Kamu ingin pilihan menu yang fleksibel — bukan sekadar apa yang tersedia.",
-      },
-    ],
-  },
-
-  // ============================================================
-  //  CARA KERJA — 4 langkah dengan ikon SVG
-  //  Setiap langkah menggunakan iconId yang cocok dengan STEP_ICONS di script.js
-  // ============================================================
-  howItWorks: {
-    sectionBadge: "Cara Kerja",
-    title: "Semudah Ini Menikmati Makanan Rumahan",
-    subtitle: "Dapur Sepekan sedang disiapkan untuk memberikan pengalaman yang mudah dan menyenangkan.",
-
-    steps: [
-      {
-        number: "01",
-        iconId: "icon-paket",
-        title: "Pilih Paket",
-        description: "Pilih paket yang sesuai dengan kebutuhan keluarga kamu — Single atau Family Package, dengan pilihan langganan 1 minggu, 1 bulan, atau 3 bulan.",
-      },
-      {
-        number: "02",
-        iconId: "icon-menu",
-        title: "Menu Disiapkan",
-        description: "Tim Dapur Sepekan menyiapkan variasi menu rumahan untuk 5 hari dalam seminggu, dirancang untuk memastikan kamu tidak bosan.",
-      },
-      {
-        number: "03",
-        iconId: "icon-kirim",
-        title: "Dikirim ke Rumah",
-        description: "Makanan disiapkan dengan format Chilled atau Frozen dan akan dikirimkan langsung ke rumah kamu dalam kemasan yang terjaga kualitasnya.",
-      },
-      {
-        number: "04",
-        iconId: "icon-sajian",
-        title: "Nikmati Bersama Keluarga",
-        description: "Sajikan makanan rumahan lezat untuk keluarga kamu setiap hari, tanpa harus repot berbelanja atau memasak dari nol.",
-      },
-    ],
-  },
-
-  // ============================================================
-  //  PAKET LANGGANAN — Struktur accordion (Solo & Family)
-  // ============================================================
-  packages: {
-    sectionBadge: "Paket Kami",
-    title: "Pilih Paket yang Tepat untuk Keluarga Kamu",
-    subtitle: "5 menu per pekan · Tersedia format Chilled dan Frozen · Dikirim ke rumah kamu",
-
-    // Harga referensi yang dicoret (paket paling dasar)
-    referencePrice: "Rp37.500",
-
-    categories: [
-      {
-        id: "solo",
-        name: "Paket Solo",
-        paxLabel: "1 pax · per hari",
-        description: "Cocok untuk kamu yang tinggal sendiri dan ingin menikmati makanan rumahan setiap hari kerja tanpa repot memasak.",
-        plans: [
-          {
-            id: "solo-1w",
-            duration: "1 Minggu",
-            pricePerPax: "Rp37.500",
-            priceTotal: "Rp187.500",
-            showStrike: false,     // harga referensi = harga ini, tidak perlu dicoret
-            isPopular: false,
-            details: {
-              deskripsi: "Cocok untuk kamu yang ingin mencoba Dapur Sepekan selama satu minggu penuh.",
-              porsi: "1 porsi per hari",
-              menu: "5 variasi menu per minggu",
-              benefit: ["Tanpa komitmen jangka panjang", "Variasi menu harian"],
-            },
-          },
-          {
-            id: "solo-1m",
-            duration: "1 Bulan",
-            pricePerPax: "Rp35.000",
-            priceTotal: "Rp700.000",
-            showStrike: true,      // lebih murah dari referensi → tampilkan Rp37.500 dicoret
-            isPopular: false,
-            details: {
-              deskripsi: "Hemat lebih banyak dengan berlangganan sebulan penuh. Cocok untuk rutinitas harian kamu.",
-              porsi: "1 porsi per hari",
-              menu: "5 variasi menu per minggu",
-              benefit: ["Lebih hemat dari paket mingguan", "Variasi menu mingguan"],
-            },
-          },
-          {
-            id: "solo-3m",
-            duration: "3 Bulan",
-            pricePerPax: "Rp32.500",
-            priceTotal: "Rp1.950.000",
-            showStrike: true,
-            isPopular: true,
-            details: {
-              deskripsi: "Harga terbaik untuk kamu yang sudah yakin dengan gaya hidup meal prep mingguan.",
-              porsi: "1 porsi per hari",
-              menu: "5 variasi menu per minggu",
-              benefit: ["Harga per porsi paling hemat", "Variasi menu mingguan", "Komitmen terbaik untuk kebiasaan sehat"],
-            },
-          },
-        ],
-      },
-      {
-        id: "family",
-        name: "Paket Family",
-        paxLabel: "4 pax · per hari",
-        description: "Solusi lengkap untuk seluruh keluarga. Semua anggota keluarga menikmati makanan rumahan bersama setiap hari kerja.",
-        plans: [
-          {
-            id: "family-1w",
-            duration: "1 Minggu",
-            pricePerPax: "Rp35.000",
-            priceTotal: "Rp700.000",
-            showStrike: true,
-            isPopular: false,
-            details: {
-              deskripsi: "Paket keluarga mingguan untuk kamu yang baru mau mencoba layanan Dapur Sepekan bersama keluarga.",
-              porsi: "4 porsi per hari",
-              menu: "5 variasi menu per minggu",
-              benefit: ["Cocok untuk keluarga kecil", "Variasi menu harian"],
-            },
-          },
-          {
-            id: "family-1m",
-            duration: "1 Bulan",
-            pricePerPax: "Rp32.500",
-            priceTotal: "Rp2.600.000",
-            showStrike: true,
-            isPopular: true,
-            details: {
-              deskripsi: "Paket keluarga bulanan — pilihan terpopuler untuk keluarga yang ingin konsistensi makanan rumahan setiap pekan.",
-              porsi: "4 porsi per hari",
-              menu: "5 variasi menu per minggu",
-              benefit: ["Lebih hemat dari paket mingguan", "Variasi menu mingguan", "Paling banyak dipilih keluarga"],
-            },
-          },
-          {
-            id: "family-3m",
-            duration: "3 Bulan",
-            pricePerPax: "Rp30.000",
-            priceTotal: "Rp7.200.000",
-            showStrike: true,
-            isPopular: false,
-            details: {
-              deskripsi: "Harga terbaik untuk keluarga yang sudah siap beralih ke solusi makanan mingguan jangka panjang.",
-              porsi: "4 porsi per hari",
-              menu: "5 variasi menu per minggu",
-              benefit: ["Harga per porsi paling hemat", "Variasi menu mingguan", "Nilai terbaik untuk keluarga"],
-            },
-          },
-        ],
-      },
-    ],
-  },
-
-  // ============================================================
-  //  FORMAT MAKANAN: CHILLED & FROZEN
-  // ============================================================
-  foodFormat: {
-    sectionBadge: "Format Makanan",
-    title: "Dua Format yang Sedang Kami Siapkan",
-    subtitle: "Dapur Sepekan sedang mengembangkan dua format penyajian makanan. Detail dan mekanisme pemilihan akan diumumkan saat launching.",
-
-    formats: [
-      {
-        icon: "❄️",
-        name: "Chilled",
-        tagline: "Segar, Siap Disajikan",
-        description: "Makanan disiapkan dalam kondisi dingin (chilled) untuk menjaga kesegaran cita rasa. Format ini sedang kami kembangkan untuk memberikan pengalaman makan rumahan terbaik.",
-        highlight: "Segera Hadir",
-        // Gambar format — letakkan di assets/ lalu ganti nama file
-        image: "assets/chilled-food.jpg",
-        imageAlt: "Format makanan Chilled dari Dapur Sepekan",
-      },
-      {
-        icon: "🧊",
-        name: "Frozen",
-        tagline: "Tahan Lama, Tetap Lezat",
-        description: "Makanan dibekukan (frozen) dengan teknologi yang tepat untuk menjaga kualitas dan kemudahan penyimpanan. Format ini juga sedang kami kembangkan untuk fleksibilitas keluarga.",
-        highlight: "Segera Hadir",
-        // Gambar format — letakkan di assets/ lalu ganti nama file
-        image: "assets/frozen-food.jpg",
-        imageAlt: "Format makanan Frozen dari Dapur Sepekan",
-      },
-    ],
-  },
-
-  // ============================================================
-  //  FAQ — Pertanyaan yang Sering Ditanyakan
-  //  Tambah atau hapus item di dalam array questions: []
-  // ============================================================
-  faq: {
-    sectionBadge: "FAQ",
-    title: "Pertanyaan yang Sering Ditanyakan",
-    subtitle: "Punya pertanyaan lain? Hubungi kami melalui Instagram.",
-
-    questions: [
-      {
-        question: "Apa itu Dapur Sepekan?",
-        answer: "Dapur Sepekan adalah layanan solusi makanan rumahan mingguan untuk keluarga. Kami menyiapkan menu makanan rumahan yang praktis, bervariasi, dan berkualitas — sehingga kamu tidak perlu lagi repot berbelanja bahan makanan dan memasak setiap hari.",
-      },
-      {
-        question: "Kapan Dapur Sepekan akan launching?",
-        answer: "Dapur Sepekan saat ini sedang dalam tahap persiapan. Kami akan mengumumkan tanggal launching melalui Instagram kami. Daftar Early Access sekarang agar kamu menjadi yang pertama mendapatkan informasi resmi.",
-      },
-      {
-        question: "Apa pilihan durasi langganan yang tersedia?",
-        answer: "Dapur Sepekan akan menyediakan tiga pilihan durasi langganan: 1 minggu, 1 bulan, dan 3 bulan. Detail harga untuk setiap paket akan diumumkan saat launching.",
-      },
-      {
-        question: "Berapa menu yang disiapkan per minggu?",
-        answer: "Setiap paket mencakup 5 hari menu per minggu (hari kerja Senin–Jumat). Variasi menu dirancang agar kamu dan keluarga tidak bosan.",
-      },
-      {
-        question: "Di area mana saja Dapur Sepekan melayani pelanggan?",
-        answer: "Saat ini Dapur Sepekan hanya melayani pemesanan di wilayah Tangerang Selatan (Tangsel) dan Gading Serpong. Untuk sementara, layanan kami belum tersedia di luar area tersebut. Kami akan menginformasikan apabila cakupan layanan bertambah.",
-      },
-      {
-        question: "Bagaimana cara mendapatkan informasi saat Dapur Sepekan launching?",
-        answer: "Daftarkan nama dan username Instagram kamu melalui formulir Early Access di halaman ini. Kami akan menghubungi kamu melalui Instagram saat Dapur Sepekan siap launching, termasuk penawaran eksklusif bagi pendaftar awal.",
-      },
-    ],
-  },
-
-  // ============================================================
-  //  COMING SOON — Section di bawah FAQ
-  // ============================================================
-  comingSoon: {
-    badge: "COMING SOON!",
-    title: "Jadilah yang pertama mengetahui kabar launching Dapur Sepekan, pilihan menu, dan penawaran spesial dari kami!",
-    tagline: "Something delicious is coming to your family table!",
   },
 
   // ============================================================
@@ -396,8 +379,7 @@ const CONTENT = {
   // ============================================================
   privacyPolicy: {
     title: "Kebijakan Privasi",
-    lastUpdated: "November 2026",
-
+    lastUpdated: "Desember 2026",
     content: [
       {
         heading: "Data yang Kami Kumpulkan",
@@ -413,64 +395,38 @@ const CONTENT = {
       },
       {
         heading: "Pertanyaan",
-        text: "Jika kamu memiliki pertanyaan terkait kebijakan privasi ini, silakan hubungi kami melalui Instagram " + "@dapursepekan" + ".",
+        text: "Jika kamu memiliki pertanyaan terkait kebijakan privasi ini, silakan hubungi kami melalui Instagram @dapursepekan atau email dsepekan@gmail.com.",
       },
     ],
-
     closeButton: "Tutup",
   },
 
   // ============================================================
-  //  FOOTER
+  //  FOOTER BARU
   // ============================================================
   footer: {
-    description: "Solusi makanan rumahan mingguan untuk keluarga urban yang sibuk.",
-    tagline: "Your Family Weekly Home-Cooked Meal Solution.",
-
-    // Kolom navigasi di footer
-    navTitle: "Navigasi",
-    navItems: [
-      { label: "Beranda",    href: "#beranda" },
-      { label: "Cara Kerja", href: "#cara-kerja" },
-      { label: "Paket",      href: "#paket" },
-      { label: "FAQ",        href: "#faq" },
+    logo: "assets/footer-logo.png",
+    logoAlt: "Dapur Sepekan",
+    description:
+      "Solusi makanan rumahan mingguan untuk keluarga urban yang sibuk. Praktis, higienis, dan bergizi.",
+    socialTitle: "SOCIAL",
+    socials: [
+      { platform: "instagram", label: "@dapursepekan", href: "https://instagram.com/dapursepekan" },
+      { platform: "facebook",  label: "@dapursepekan", href: "https://facebook.com/dapursepekan" },
     ],
-
-    // Kolom kontak
-    contactTitle: "Hubungi Kami",
-    contactItems: [
-      { icon: "📸", label: "Instagram", value: "@dapursepekan", href: "https://instagram.com/dapursepekan" },
-      { icon: "✉️", label: "Email",     value: "dsepekan@gmail.com", href: "mailto:dsepekan@gmail.com" },
-    ],
-
-    // Teks copyright — {year} akan otomatis diganti dengan tahun saat ini
-    copyright: "© {year} Dapur Sepekan. Semua hak dilindungi.",
-    privacyPolicyLink: "Kebijakan Privasi",
+    contactTitle: "KONTAK",
+    email: "dsepekan@gmail.com",
+    copyright: "© 2026 Dapur Sepekan. Semua hak cipta dilindungi.",
   },
 
   // ============================================================
-  //  GAMBAR — Daftar semua gambar yang digunakan
-  //  Letakkan file gambar di folder assets/ lalu ganti nama file di sini
+  //  GAMBAR & FAVICON
   // ============================================================
   images: {
-    // Logo utama
-    logo: "assets/dapursepekan-logo1.png",
-    logoAlt: "Logo Dapur Sepekan",
-
-    // Favicon — letakkan file di assets/ dengan nama ini
-    // Format yang disarankan: PNG ukuran 32×32 atau 64×64 piksel
-    favicon: "assets/favicon.png",
-
-    // Gambar Hero — ukuran disarankan 800×600 piksel
-    heroImage: "assets/hero-food.jpg",
-
-    // Gambar untuk section paket — ukuran disarankan 400×300 piksel
-    singleMeal: "assets/single-meal.jpg",
-    familyMeal: "assets/family-meal.jpg",
-
-    // Gambar untuk format Chilled dan Frozen
-    chilledFood: "assets/chilled-food.jpg",
-    frozenFood:  "assets/frozen-food.jpg",
+    logoLight: "assets/logo-dapur-sepekan-white.png",
+    logoDark:  "assets/logo-dapur-sepekan.png",
+    logoAlt:   "Logo Dapur Sepekan",
+    favicon:   "assets/favicon.png",
   },
 
 };

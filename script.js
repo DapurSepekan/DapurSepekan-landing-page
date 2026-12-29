@@ -1,874 +1,922 @@
 /**
  * ============================================================
- *  DAPUR SEPEKAN — SCRIPT INTERAKTIF
- *  File ini mengatur semua fungsi interaktif:
- *  - Navbar scroll & hamburger menu
- *  - Render konten dari content.js
- *  - Validasi dan submit form
- *  - Popup Thank You & Privacy Policy
- *  - Accordion FAQ
- *  - Animasi scroll
- * ============================================================
- *
- *  CATATAN UNTUK PEMULA:
- *  File ini TIDAK perlu diedit untuk mengubah teks atau konten.
- *  Semua konten dikelola di file content.js.
- *  Edit file ini hanya jika ingin mengubah FUNGSI website.
+ *  DAPUR SEPEKAN — SCRIPT INTERAKTIF (OPTIMIZED)
+ *  - Glassmorphism Navbar & adaptive dark/light contrast
+ *  - Precision Hero CTA Hotspot alignment (object-fit: cover math)
+ *  - USP 6 inline animated SVG icons + IntersectionObserver reveal
+ *  - Pilihan Paket Sticky Horizontal Scroll (Desktop) & Swipe (Mobile)
+ *  - Cara Kerja 50:50 Sticky Scrollytelling + SVG step icons
+ *  - Area Layanan & Early Access JSON-P Form (existing backend preserved)
+ *  - FAQ Accordion (asli Dapur Sepekan) + Privacy & Thank You Modals
  * ============================================================
  */
 
-/**
- * DAFTAR FILE GAMBAR YANG SUDAH ADA DI FOLDER assets/
- * ============================================================
- * Tambahkan nama file di sini setelah kamu menaruh gambar di assets/.
- * Script akan menampilkan placeholder langsung tanpa request HTTP
- * untuk file yang TIDAK ada dalam daftar ini.
- *
- * Cara menambah: uncomment baris yang sesuai setelah file ada.
- */
-const AVAILABLE_IMAGES = new Set([
-  "assets/dapursepekan-logo1.png",          // ✅ Logo — sudah ada
-  "assets/hero-Page1-original.png",          // ✅ Foto hero — sudah ada
-  "assets/Halal_Indonesia.svg.png",          // ✅ Logo Halal Indonesia — sudah ada
-  "assets/logo msg.png",                     // ✅ Badge MSG Free — sudah ada
-  "assets/pengawet.png",                     // ✅ Badge No Added Preservatives — sudah ada
-  // "assets/hero-product.png",              // ⬜ Tambahkan setelah file ada
-  // "assets/favicon.png",                   // ⬜ Tambahkan setelah file ada
-]);
-// ============================================================
-//  KONFIGURASI GOOGLE APPS SCRIPT
-//  URL untuk Section 5 — JSON-P via GET
-//  Lokasi konfigurasi: baris ini di script.js
-//  Ganti hanya jika Apps Script di-redeploy dengan URL baru.
-// ============================================================
 const SECTION5_APPS_SCRIPT_URL =
   "https://script.google.com/macros/s/AKfycby84Bf0BX39PBcf-OEIpavHpR6DgCn8VY-HnSA2jaYx9grUlcrNODvB-MOEDpoO_-_3/exec";
 
-// Alias agar referensi APPS_SCRIPT_URL lama tidak error
-const APPS_SCRIPT_URL = SECTION5_APPS_SCRIPT_URL;
+const MOBILE_BREAKPOINT = 768;
+
+// ============================================================
+//  SVG ICON LIBRARY — USP (6 Minimalist Line-Art Icons)
+// ============================================================
+const USP_ICONS = {
+  // 1. Koper kerja, jam kecil, dan mangkuk makanan
+  "usp-work-meal": `
+    <svg viewBox="0 0 56 56" aria-hidden="true">
+      <rect x="6" y="18" width="28" height="20" rx="3.5" />
+      <path d="M15 18v-4a2.5 2.5 0 0 1 2.5-2.5h5A2.5 2.5 0 0 1 25 14v4" />
+      <path d="M6 26h28" />
+      <circle cx="40" cy="14" r="7.5" />
+      <polyline points="40 10.5 40 14 42.8 15.5" />
+      <path d="M26 39h22a11 11 0 0 1-22 0z" />
+      <line x1="32" y1="39" x2="36" y2="33" />
+      <line x1="38" y1="39" x2="41" y2="33.5" />
+    </svg>`,
+
+  // 2. Kotak makan dan checklist
+  "usp-catering-check": `
+    <svg viewBox="0 0 56 56" aria-hidden="true">
+      <rect x="6" y="12" width="26" height="22" rx="3.5" />
+      <line x1="19" y1="12" x2="19" y2="34" />
+      <line x1="19" y1="23" x2="32" y2="23" />
+      <circle cx="12.5" cy="23" r="3" />
+      <rect x="28" y="21" width="20" height="26" rx="3" />
+      <path d="M33 28.5l2.2 2.2 4.3-4.3" />
+      <line x1="42" y1="29" x2="44.5" y2="29" />
+      <path d="M33 36.5l2.2 2.2 4.3-4.3" />
+      <line x1="42" y1="37" x2="44.5" y2="37" />
+      <line x1="33" y1="42.5" x2="44.5" y2="42.5" />
+    </svg>`,
+
+  // 3. Papan menu dengan pensil
+  "usp-menu-board": `
+    <svg viewBox="0 0 56 56" aria-hidden="true">
+      <rect x="10" y="10" width="28" height="36" rx="3.5" />
+      <rect x="18" y="6.5" width="12" height="6" rx="2" />
+      <line x1="16" y1="21" x2="30" y2="21" />
+      <line x1="16" y1="28" x2="28" y2="28" />
+      <line x1="16" y1="35" x2="26" y2="35" />
+      <path d="M35 37l11-11 4 4-11 11-5.5 1.5z" />
+      <line x1="43.5" y1="28.5" x2="47.5" y2="32.5" />
+    </svg>`,
+
+  // 4. Kemasan vakum dengan gembok kecil
+  "usp-vacuum-lock": `
+    <svg viewBox="0 0 56 56" aria-hidden="true">
+      <path d="M12 10h26a2.5 2.5 0 0 1 2.5 2.5v29a3.5 3.5 0 0 1-3.5 3.5H13a3.5 3.5 0 0 1-3.5-3.5v-29A2.5 2.5 0 0 1 12 10z" />
+      <line x1="9.5" y1="16" x2="40.5" y2="16" />
+      <ellipse cx="24" cy="29" rx="7.5" ry="5.5" transform="rotate(-24 24 29)" />
+      <line x1="20.5" y1="27.5" x2="27.5" y2="30.5" />
+      <g class="icon-lock-pulse">
+        <rect x="33" y="33" width="14" height="12" rx="2.5" fill="#F6F4EF" />
+        <path d="M36.5 33v-3.2a3.5 3.5 0 0 1 7 0V33" />
+        <circle cx="40" cy="39" r="1.2" />
+      </g>
+    </svg>`,
+
+  // 5. Panci beruap dengan jam kecil
+  "usp-warm-pot": `
+    <svg viewBox="0 0 56 56" aria-hidden="true">
+      <path class="icon-steam-1" d="M17 18c-1.5-2.2 1.5-4.4 0-6.5" />
+      <path class="icon-steam-2" d="M24 17c-1.5-2.2 1.5-4.4 0-6.5" />
+      <path class="icon-steam-3" d="M31 18c-1.5-2.2 1.5-4.4 0-6.5" />
+      <path d="M10 26h28v13a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6V26z" />
+      <line x1="7" y1="26" x2="41" y2="26" />
+      <path d="M12 26a12 6 0 0 1 24 0" />
+      <line x1="21.5" y1="20" x2="26.5" y2="20" />
+      <circle cx="42" cy="18" r="6.5" />
+      <polyline points="42 15 42 18 44.2 19.3" />
+    </svg>`,
+
+  // 6. Dompet dengan ikon jam/centang kecil
+  "usp-wallet-save": `
+    <svg viewBox="0 0 56 56" aria-hidden="true">
+      <path d="M9 19a4 4 0 0 1 4-4h26a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H13a4 4 0 0 1-4-4V19z" />
+      <path d="M12 15l23-5.5a2.5 2.5 0 0 1 3 2.4V15" />
+      <rect x="33" y="26" width="12" height="8" rx="2.5" />
+      <circle cx="37.5" cy="30" r="1.3" />
+      <circle cx="42" cy="14" r="7" fill="#F6F4EF" />
+      <path d="M39 14l2 2 4-4" />
+    </svg>`,
+};
+
+// ============================================================
+//  SVG ICON LIBRARY — CARA KERJA (4 Animated Line-Art Icons)
+// ============================================================
+const STEP_ICONS = {
+  "step-paket": `
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+      <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+      <line x1="12" y1="22.08" x2="12" y2="12" />
+    </svg>`,
+
+  "step-menu": `
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 2c1.5 2.5 4 4.2 4 7.2a4 4 0 0 1-8 0c0-1.4.6-2.8 1.5-3.9 0 1.4.9 2.2 1.8 2.2C11.3 5.2 11.4 3.5 12 2z" />
+      <path d="M4 15h16v2a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-2z" />
+      <line x1="2" y1="15" x2="22" y2="15" />
+    </svg>`,
+
+  "step-kirim": `
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="1" y="4" width="14" height="12" rx="1.5" />
+      <path d="M15 8h4l3 4v4h-7V8z" />
+      <circle cx="5.5" cy="18.5" r="2.2" />
+      <circle cx="18.5" cy="18.5" r="2.2" />
+    </svg>`,
+
+  "step-sajian": `
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 13h18a9 9 0 0 1-18 0z" />
+      <line x1="7" y1="22" x2="17" y2="22" />
+      <path class="ck-steam-line" d="M8.5 9c-.8-1.4.8-2.6 0-4" />
+      <path class="ck-steam-line" d="M12 8.5c-.8-1.4.8-2.6 0-4" />
+      <path class="ck-steam-line" d="M15.5 9c-.8-1.4.8-2.6 0-4" />
+    </svg>`,
+};
+
+// ============================================================
+//  SVG SOCIAL & CONTACT ICONS — FOOTER
+// ============================================================
+const FOOTER_ICONS = {
+  instagram: `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+    </svg>`,
+
+  facebook: `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+    </svg>`,
+
+  email: `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="2" y="4" width="20" height="16" rx="2" />
+      <polyline points="22 6 12 13 2 6" />
+    </svg>`,
+};
+
+const CHECK_ICON = `
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <polyline points="20 6 9 17 4 12" />
+  </svg>`;
+
+const PLUS_ICON = `
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+    <line x1="12" y1="5" x2="12" y2="19" />
+    <line x1="5" y1="12" x2="19" y2="12" />
+  </svg>`;
 
 
 // ============================================================
-//  INISIALISASI — Jalankan semua fungsi setelah halaman dimuat
+//  INISIALISASI UTAMA
 // ============================================================
 document.addEventListener("DOMContentLoaded", () => {
-  renderContent();        // Isi semua konten dari content.js
-  initNavbar();           // Navbar scroll + hamburger
-  initFAQ();              // Accordion FAQ
-  initForm();             // Validasi dan submit form (form lama, jika masih ada)
-  initModals();           // Popup Thank You + Privacy Policy
-  initScrollAnimation();  // Animasi muncul saat scroll
-  initSection5Form();     // Form Early Access Section 5 (JSON-P)
+  renderNavbar();
+  renderHero();
+  renderUSP();
+  renderPackages();
+  renderDivider();
+  renderHowItWorks();
+  renderFAQ();
+  renderFooter();
+  initModals();
+
+  initNavbarBehavior();
+  initUSPReveal();
+  initPackagesStickyScroll();
+  initHowItWorksStickyScroll();
+  initFAQAccordion();
+  initSection5Form();
+  initScrollAnimation();
 });
 
 
 // ============================================================
-//  RENDER KONTEN — Mengambil data dari content.js dan mengisi HTML
+//  RENDERERS
 // ============================================================
-function renderContent() {
-  renderNavbar();
-  renderHero();
-  renderChallenges();   // Page 2 — Tantangan Keluarga
-  renderHowItWorks();
-  renderPackages();
-  renderFAQ();
-  renderFooter();
-  updatePageMeta();
-}
-
-// --- Navbar ---
 function renderNavbar() {
-  const { navbar, brand, images } = CONTENT;
+  const { navbar } = CONTENT;
+  const desktopMenu = document.getElementById("navbar-menu-desktop");
+  const mobileMenu = document.getElementById("navbar-menu-mobile");
 
-  // Logo
-  const logoContainer = document.getElementById("navbar-logo");
-  if (logoContainer) {
-    logoContainer.innerHTML = createLogoHTML(images.logo, images.logoAlt, brand.name, "navbar");
-  }
-
-  // Menu items
-  const menuDesktop = document.getElementById("navbar-menu-desktop");
-  const menuMobile  = document.getElementById("navbar-menu-mobile");
-
-  const menuHTML = navbar.menuItems
-    .map(item => `<li><a href="${item.href}">${item.label}</a></li>`)
+  const html = navbar.menuItems
+    .map((item) => `<li><a href="${item.href}">${item.label}</a></li>`)
     .join("");
 
-  if (menuDesktop) menuDesktop.innerHTML = menuHTML;
-  if (menuMobile)  menuMobile.innerHTML  = menuHTML;
+  if (desktopMenu) desktopMenu.innerHTML = html;
+  if (mobileMenu) mobileMenu.innerHTML = html;
 
-  // CTA Buttons
-  document.querySelectorAll(".js-navbar-cta").forEach(el => {
+  document.querySelectorAll(".js-navbar-cta").forEach((el) => {
     el.textContent = navbar.ctaButton;
+    if (navbar.ctaHref) el.setAttribute("href", navbar.ctaHref);
   });
 }
 
-// --- Hero ---
 function renderHero() {
-  const { hero, form } = CONTENT;
-
-  // Badge "– COMING SOON"
-  setTextContent("hero-badge", hero.badge);
-
-  // Eyebrow oranye uppercase
-  setTextContent("hero-eyebrow", hero.eyebrow);
-
-  // Headline dua baris
+  const { hero } = CONTENT;
+  const imgEl = document.getElementById("hero-img");
   const headlineEl = document.getElementById("hero-headline");
+  const ctaBtn = document.getElementById("hero-cta-btn");
+
+  if (imgEl) {
+    imgEl.src = hero.image;
+    imgEl.alt = hero.imageAlt;
+  }
+  setText("hero-badge", hero.badge);
+  setText("hero-eyebrow", hero.eyebrow);
   if (headlineEl) {
     headlineEl.innerHTML =
-      `<span class="hero__headline-line1">${hero.headlineLine1}</span>` +
-      `<em class="hero__headline-line2">${hero.headlineLine2}</em>`;
+      `<span class="hero__line-white">${hero.headlineLine1}</span>` +
+      `<span class="hero__line-white">${hero.headlineLine2}</span>` +
+      `<span class="hero__line-orange">${hero.headlineLine3}</span>`;
   }
-
-  // Sub-headline navy bold
-  setTextContent("hero-subhead", hero.subhead);
-
-  // Kalimat pengenalan — "Dapur Sepekan!" diwarnai oranye
-  const introEl = document.getElementById("hero-intro");
-  if (introEl) {
-    const introText = hero.intro;
-    introEl.innerHTML = introText.replace(
-      "Dapur Sepekan!",
-      '<span class="hero__intro-brand">Dapur Sepekan!</span>'
-    );
-  }
-
-  // Deskripsi paragraf
-  setTextContent("hero-description", hero.description);
-
-  // Badge produk — render berdasarkan array productBadges di content.js
-  const badgesEl = document.getElementById("hero-product-badges");
-  if (badgesEl) {
-    const badges = hero.productBadges || [];
-    if (badges.length === 0) {
-      badgesEl.innerHTML = "";
-    } else {
-      badgesEl.innerHTML = badges.map(b => `
-        <div class="hero__badge-pill">
-          <img src="${b.img}" alt="${b.imgAlt}" class="hero__badge-img">
-        </div>
-      `).join("");
-    }
-  }
-
-  // Gambar produk kanan
-  const productEl = document.getElementById("hero-product-container");
-  if (productEl) {
-    if (AVAILABLE_IMAGES.has(hero.productImage)) {
-      productEl.innerHTML = `<img src="${hero.productImage}" alt="${hero.productImageAlt}" class="hero__product-img">`;
-    } else {
-      // Gambar belum ada — kosongkan kolom (jangan tampilkan placeholder kotak)
-      productEl.innerHTML = "";
-    }
-  }
-
-  // Tombol CTA
-  const ctaBtn = document.getElementById("hero-cta-btn");
+  setText("hero-subhead", hero.subhead);
+  setText("hero-intro", hero.intro);
+  setText("hero-desc", hero.description);
+  setText("hero-cta-label", hero.ctaLabel);
   if (ctaBtn) {
-    ctaBtn.textContent = hero.ctaButton;
     ctaBtn.href = hero.ctaLink;
   }
+}
 
-  // Form (ada di #form-section, bukan di hero)
-  setTextContent("form-title",    form.title);
-  setTextContent("form-subtitle", form.subtitle);
-  setAttr("input-name",      "placeholder", form.namePlaceholder);
-  setAttr("input-instagram", "placeholder", form.instagramPlaceholder);
-  setTextContent("form-submit-btn", form.submitButton);
-  setTextContent("label-name",      form.nameLabel);
-  setTextContent("label-instagram", form.instagramLabel);
+function renderUSP() {
+  const { usp } = CONTENT;
+  const titleEl = document.getElementById("usp-title");
+  const prodEl = document.getElementById("usp-product-img");
+  const leftCol = document.getElementById("usp-col-left");
+  const rightCol = document.getElementById("usp-col-right");
 
-  const privacyEl = document.getElementById("form-privacy-text");
-  if (privacyEl) {
-    privacyEl.innerHTML = `
-      ${form.privacyPolicyText}
-      <button type="button" id="open-privacy-modal">${form.privacyPolicyLink}</button>
-      ${form.privacyPolicyText2}
-    `;
+  if (titleEl) {
+    titleEl.innerHTML = `<span>${usp.headlineLine1}</span><span>${usp.headlineLine2}</span>`;
+  }
+  if (prodEl) {
+    prodEl.src = usp.productImage;
+    prodEl.alt = usp.productImageAlt;
+  }
+
+  const renderItem = (item, delayMs) => `
+    <article class="usp-item usp-reveal" style="--reveal-delay: ${delayMs}ms;">
+      <div class="usp-item__icon ${item.animClass}">
+        ${USP_ICONS[item.iconId] || ""}
+      </div>
+      <h3 class="usp-item__title">${item.title}</h3>
+      <p class="usp-item__desc">${item.description}</p>
+    </article>
+  `;
+
+  if (leftCol) {
+    leftCol.innerHTML = usp.leftItems
+      .map((item, idx) => renderItem(item, 140 + idx * 100))
+      .join("");
+  }
+  if (rightCol) {
+    rightCol.innerHTML = usp.rightItems
+      .map((item, idx) => renderItem(item, 180 + idx * 100))
+      .join("");
+  }
+
+  // Untuk mobile: bungkus kedua kolom ke dalam wrapper grid 2x3 via CSS helper
+  const grid = document.querySelector(".usp__grid");
+  if (grid && leftCol && rightCol && !grid.querySelector(".usp__mobile-grid-wrap")) {
+    // Di desktop, kita ingin 3 kolom: leftCol | center | rightCol.
+    // Di mobile (<768px), kita susun ulang ke grid 2x3 lewat JS saat layout mobile atau CSS grid!
+    // Supaya CSS murni tanpa mutasi DOM yang merusak desktop, kita tambahkan container khusus mobile via matchMedia:
+    syncUSPMobileLayout();
+    window.addEventListener("resize", syncUSPMobileLayout, { passive: true });
   }
 }
 
-// --- Tantangan Keluarga (Page 2) ---
-function renderChallenges() {
-  const { challenges } = CONTENT;
+function syncUSPMobileLayout() {
+  const grid = document.querySelector(".usp__grid");
+  const leftCol = document.getElementById("usp-col-left");
+  const rightCol = document.getElementById("usp-col-right");
+  const centerEl = grid ? grid.querySelector(".usp__center") : null;
+  if (!grid || !leftCol || !rightCol || !centerEl) return;
 
-  const titleEl = document.getElementById("challenges-title");
-  if (titleEl) titleEl.textContent = challenges.title;
+  const existingWrap = grid.querySelector(".usp__mobile-grid-wrap");
+  const isMobile = window.innerWidth <= MOBILE_BREAKPOINT;
 
-  const grid = document.getElementById("challenges-grid");
-  if (!grid) return;
-
-  grid.innerHTML = challenges.items.map(item => `
-    <div
-      class="challenge-card"
-      data-animate
-      style="background-image: url('${item.image}');"
-    >
-      <div class="challenge-card__overlay"></div>
-      <div class="challenge-card__body">
-        <h3 class="challenge-card__title">${item.title}</h3>
-      </div>
-    </div>
-  `).join("");
+  if (isMobile && !existingWrap) {
+    const wrap = document.createElement("div");
+    wrap.className = "usp__mobile-grid-wrap";
+    wrap.appendChild(leftCol);
+    wrap.appendChild(rightCol);
+    grid.appendChild(wrap);
+  } else if (!isMobile && existingWrap) {
+    grid.insertBefore(leftCol, centerEl);
+    grid.appendChild(rightCol);
+    existingWrap.remove();
+  }
 }
 
-// --- Cara Kerja ---
-// Kumpulan ikon SVG inline untuk step cards Page 3.
-// Setiap ikon sesuai konteks langkahnya (tidak menggunakan emoji).
-const STEP_ICONS = {
-  "icon-paket": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-    <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
-    <line x1="12" y1="22.08" x2="12" y2="12"/>
-  </svg>`,
+function renderPackages() {
+  const { packages } = CONTENT;
+  setText("paket-eyebrow", packages.eyebrow);
+  setText("paket-title", packages.title);
 
-  "icon-menu": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-    <line x1="16" y1="2" x2="16" y2="6"/>
-    <line x1="8" y1="2" x2="8" y2="6"/>
-    <line x1="3" y1="10" x2="21" y2="10"/>
-    <line x1="8" y1="14" x2="8" y2="14"/>
-    <line x1="12" y1="14" x2="12" y2="14"/>
-    <line x1="16" y1="14" x2="16" y2="14"/>
-    <line x1="8" y1="18" x2="8" y2="18"/>
-    <line x1="12" y1="18" x2="12" y2="18"/>
-  </svg>`,
+  const track = document.getElementById("paket-track");
+  const dotsWrap = document.getElementById("paket-dots");
+  if (!track) return;
 
-  "icon-kirim": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="1" y="3" width="15" height="13" rx="1"/>
-    <path d="M16 8h4l3 5v3h-7V8z"/>
-    <circle cx="5.5" cy="18.5" r="2.5"/>
-    <circle cx="18.5" cy="18.5" r="2.5"/>
-  </svg>`,
+  track.innerHTML = packages.items
+    .map((pkg) => `
+      <article class="paket-card${pkg.isPopular ? " paket-card--popular" : ""}" role="listitem" data-pkg-id="${pkg.id}">
+        <div class="paket-card__info">
+          <div>
+            <div class="paket-card__top-meta">
+              <span class="paket-card__num">${pkg.number}</span>
+              <div class="paket-card__badges">
+                <span class="paket-card__cat-pill">${pkg.category} · ${pkg.paxBadge}</span>
+                ${pkg.isPopular ? `<span class="paket-card__popular-pill">TERPOPULER</span>` : ""}
+              </div>
+            </div>
+            <h3 class="paket-card__title">${pkg.title}</h3>
+          </div>
 
-  "icon-sajian": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M18 8h1a4 4 0 0 1 0 8h-1"/>
-    <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
-    <line x1="6" y1="1" x2="6" y2="4"/>
-    <line x1="10" y1="1" x2="10" y2="4"/>
-    <line x1="14" y1="1" x2="14" y2="4"/>
-  </svg>`,
-};
+          <p class="paket-card__desc">${pkg.description}</p>
+
+          <div class="paket-card__pricing">
+            ${pkg.priceStrike ? `<span class="paket-card__strike">${pkg.priceStrike}</span>` : ""}
+            <span class="paket-card__price">${pkg.pricePerPax}</span>
+            <span class="paket-card__unit">/pax</span>
+          </div>
+
+          <ul class="paket-card__benefits">
+            ${pkg.benefits
+              .map((b) => `<li>${CHECK_ICON}<span>${b}</span></li>`)
+              .join("")}
+          </ul>
+
+          <div class="paket-card__footer">
+            <div class="paket-card__total">
+              <span class="paket-card__total-label">Total Paket</span>
+              <span class="paket-card__total-value">${pkg.priceTotal}</span>
+            </div>
+            <a href="${packages.ctaLink}" class="btn btn--primary paket-card__cta">
+              ${packages.ctaLabel}
+            </a>
+          </div>
+        </div>
+
+        <div class="paket-card__media">
+          <img
+            src="${pkg.image}"
+            alt="${pkg.imageAlt}"
+            class="paket-card__img"
+            loading="lazy"
+          />
+        </div>
+      </article>
+    `)
+    .join("");
+
+  if (dotsWrap) {
+    dotsWrap.innerHTML = packages.items
+      .map(
+        (pkg, i) => `
+          <button
+            type="button"
+            class="paket-dot${i === 0 ? " is-active" : ""}"
+            role="tab"
+            aria-selected="${i === 0 ? "true" : "false"}"
+            aria-label="Lihat ${pkg.title}"
+            data-index="${i}"
+          ></button>
+        `
+      )
+      .join("");
+  }
+}
+
+function renderDivider() {
+  const { divider } = CONTENT;
+  setText("divider-eyebrow", divider.eyebrow);
+  setText("divider-headline", divider.headline);
+  setText("divider-subtext", divider.subtext);
+}
 
 function renderHowItWorks() {
   const { howItWorks } = CONTENT;
+  setText("ck-eyebrow", howItWorks.eyebrow);
+  setText("ck-title", howItWorks.title);
 
-  setTextContent("how-badge",    howItWorks.sectionBadge);
-  setTextContent("how-title",    howItWorks.title);
-  setTextContent("how-subtitle", howItWorks.subtitle);
+  const stepsWrap = document.getElementById("ck-steps");
+  const photoStage = document.getElementById("ck-photo-stage");
 
-  const stepsContainer = document.getElementById("steps-grid");
-  if (!stepsContainer) return;
-
-  stepsContainer.innerHTML = howItWorks.steps.map(step => `
-    <div class="step-card" data-animate>
-      <div class="step-card__number">${step.number}</div>
-      <div class="step-card__icon" aria-hidden="true">
-        ${STEP_ICONS[step.iconId] || ""}
-      </div>
-      <h3 class="step-card__title">${step.title}</h3>
-      <p class="step-card__description">${step.description}</p>
-    </div>
-  `).join("");
-}
-
-// --- Paket (Accordion) ---
-function renderPackages() {
-  const { packages } = CONTENT;
-
-  setTextContent("packages-badge",    packages.sectionBadge);
-  setTextContent("packages-title",    packages.title);
-  setTextContent("packages-subtitle", packages.subtitle);
-
-  const container = document.getElementById("packages-grid");
-  if (!container) return;
-
-  container.innerHTML = packages.categories.map(cat => `
-    <div class="pricing-category" data-animate>
-
-      <!-- Header kategori -->
-      <div class="pricing-category__header">
-        <div class="pricing-category__info">
-          <h3 class="pricing-category__name">${cat.name}</h3>
-          <p class="pricing-category__pax">${cat.paxLabel}</p>
-          <p class="pricing-category__desc">${cat.description}</p>
-        </div>
-      </div>
-
-      <!-- Baris-baris paket accordion -->
-      <div class="pricing-plans">
-        ${cat.plans.map(plan => `
-          <div class="pricing-row" id="row-${plan.id}">
-
-            <!-- Baris yang bisa diklik -->
-            <button
-              class="pricing-row__trigger${plan.isPopular ? " pricing-row__trigger--popular" : ""}"
-              aria-expanded="false"
-              aria-controls="detail-${plan.id}"
-              onclick="togglePricingRow('${plan.id}')"
-            >
-              <div class="pricing-row__left">
-                ${plan.isPopular
-                  ? `<span class="pricing-row__popular-badge">Terpopuler</span>`
-                  : ""}
-                <span class="pricing-row__duration">${plan.duration}</span>
+  if (stepsWrap) {
+    stepsWrap.innerHTML = howItWorks.steps
+      .map(
+        (step, i) => `
+          <button
+            type="button"
+            class="ck-step${i === 0 ? " is-active" : ""}"
+            role="tab"
+            aria-selected="${i === 0 ? "true" : "false"}"
+            data-step-index="${i}"
+          >
+            <div class="ck-step__mobile-photo">
+              <img
+                src="${step.image}"
+                alt="${step.imageAlt}"
+                style="object-position: ${step.objectPosition};"
+                loading="lazy"
+              />
+            </div>
+            <div class="ck-step__row">
+              <div class="ck-step__icon ${step.animClass}">
+                ${STEP_ICONS[step.iconId] || ""}
               </div>
-
-              <div class="pricing-row__right">
-                <div class="pricing-row__price-block">
-                  ${plan.showStrike
-                    ? `<span class="pricing-row__price-strike">${packages.referencePrice}/pax</span>`
-                    : ""}
-                  <span class="pricing-row__price-pax">${plan.pricePerPax}<span class="pricing-row__price-unit">/pax</span></span>
+              <div class="ck-step__body">
+                <div class="ck-step__head">
+                  <span class="ck-step__num">${step.number}</span>
+                  <h3 class="ck-step__title">${step.title}</h3>
                 </div>
-                <div class="pricing-row__chevron" aria-hidden="true">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
-                    fill="none" stroke="currentColor" stroke-width="2.5"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="6 9 12 15 18 9"/>
-                  </svg>
-                </div>
-              </div>
-            </button>
-
-            <!-- Panel detail (tersembunyi saat awal) -->
-            <div class="pricing-row__detail" id="detail-${plan.id}" role="region" aria-hidden="true">
-              <div class="pricing-detail">
-
-                <p class="pricing-detail__desc">${plan.details.deskripsi}</p>
-
-                <div class="pricing-detail__specs">
-                  <div class="pricing-detail__spec">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
-                      fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                      <circle cx="9" cy="7" r="4"/>
-                      <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-                    </svg>
-                    <span>${plan.details.porsi}</span>
-                  </div>
-                  <div class="pricing-detail__spec">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
-                      fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/>
-                      <line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
-                    </svg>
-                    <span>${plan.details.menu}</span>
-                  </div>
-                </div>
-
-                <ul class="pricing-detail__benefits">
-                  ${plan.details.benefit.map(b => `<li>${b}</li>`).join("")}
-                </ul>
-
-                <div class="pricing-detail__total">
-                  <span class="pricing-detail__total-label">Total paket</span>
-                  <span class="pricing-detail__total-value">${plan.priceTotal}</span>
-                </div>
-
+                <p class="ck-step__desc">${step.description}</p>
               </div>
             </div>
-
-          </div><!-- /.pricing-row -->
-        `).join("")}
-      </div><!-- /.pricing-plans -->
-
-    </div><!-- /.pricing-category -->
-  `).join("");
-}
-
-// Toggle accordion baris paket
-function togglePricingRow(planId) {
-  const row     = document.getElementById("row-" + planId);
-  const detail  = document.getElementById("detail-" + planId);
-  const trigger = row ? row.querySelector(".pricing-row__trigger") : null;
-  if (!row || !detail || !trigger) return;
-
-  const isOpen = row.classList.contains("is-open");
-
-  // Tutup semua baris yang terbuka di kategori yang sama
-  const category = row.closest(".pricing-category");
-  if (category) {
-    category.querySelectorAll(".pricing-row.is-open").forEach(openRow => {
-      openRow.classList.remove("is-open");
-      const openDetail  = openRow.querySelector(".pricing-row__detail");
-      const openTrigger = openRow.querySelector(".pricing-row__trigger");
-      if (openDetail)  { openDetail.style.maxHeight = "0"; openDetail.setAttribute("aria-hidden", "true"); }
-      if (openTrigger) { openTrigger.setAttribute("aria-expanded", "false"); }
-    });
+          </button>
+        `
+      )
+      .join("");
   }
 
-  // Buka atau tutup baris yang diklik
-  if (!isOpen) {
-    row.classList.add("is-open");
-    detail.style.maxHeight = detail.scrollHeight + "px";
-    detail.setAttribute("aria-hidden", "false");
-    trigger.setAttribute("aria-expanded", "true");
+  if (photoStage) {
+    photoStage.innerHTML = howItWorks.steps
+      .map(
+        (step, i) => `
+          <img
+            src="${step.image}"
+            alt="${step.imageAlt}"
+            class="ck-photo${i === 0 ? " is-active" : ""}"
+            style="object-position: ${step.objectPosition};"
+            data-photo-index="${i}"
+          />
+        `
+      )
+      .join("");
   }
 }
 
-// --- Format Makanan ---
-function renderFoodFormat() {
-  const { foodFormat } = CONTENT;
-
-  setTextContent("format-badge",    foodFormat.sectionBadge);
-  setTextContent("format-title",    foodFormat.title);
-  setTextContent("format-subtitle", foodFormat.subtitle);
-
-  const grid = document.getElementById("format-grid");
-  if (!grid) return;
-
-  grid.innerHTML = foodFormat.formats.map(fmt => `
-    <div class="format-card" data-animate>
-      ${createFormatImageHTML(fmt)}
-      <div class="format-card__body">
-        <span class="format-card__highlight">${fmt.highlight}</span>
-        <span class="format-card__icon">${fmt.icon}</span>
-        <h3 class="format-card__name">${fmt.name}</h3>
-        <div class="format-card__tagline">${fmt.tagline}</div>
-        <p class="format-card__description">${fmt.description}</p>
-      </div>
-    </div>
-  `).join("");
-}
-
-/**
- * createFormatImageHTML — Buat HTML gambar untuk section Format Makanan.
- * Menggunakan AVAILABLE_IMAGES untuk memutuskan apakah render <img> atau placeholder.
- * File yang tidak ada dalam daftar → langsung placeholder, tidak ada request HTTP.
- */
-function createFormatImageHTML(fmt) {
-  if (AVAILABLE_IMAGES.has(fmt.image)) {
-    return `
-      <img
-        src="${fmt.image}"
-        alt="${fmt.imageAlt}"
-        class="format-card__image"
-        onerror="this.outerHTML='<div class=\\'format-card__image-placeholder\\'><span class=\\'placeholder-icon\\'>${fmt.icon}</span><span>Gambar tidak ditemukan</span></div>';"
-      >
-    `;
-  }
-
-  // File belum ada — langsung tampilkan placeholder, tidak ada request HTTP
-  return `
-    <div class="format-card__image-placeholder">
-      <span class="placeholder-icon">${fmt.icon}</span>
-      <span>Foto akan ditambahkan</span>
-    </div>
-  `;
-}
-
-// --- FAQ ---
 function renderFAQ() {
   const { faq } = CONTENT;
+  setText("faq-eyebrow", faq.eyebrow);
+  setText("faq-title", faq.title);
+  setText("faq-subtitle", faq.subtitle);
 
-  setTextContent("faq-badge",    faq.sectionBadge);
-  setTextContent("faq-title",    faq.title);
-  setTextContent("faq-subtitle", faq.subtitle);
+  const photoImg = document.getElementById("faq-photo-img");
+  if (photoImg) {
+    photoImg.src = faq.image;
+    photoImg.alt = faq.imageAlt;
+  }
 
   const list = document.getElementById("faq-list");
   if (!list) return;
 
-  list.innerHTML = faq.questions.map((item, i) => `
-    <div class="faq-item" data-animate>
-      <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-${i}">
-        <span>${item.question}</span>
-        <span class="faq-icon" aria-hidden="true">+</span>
-      </button>
-      <div class="faq-answer" id="faq-answer-${i}" role="region">
-        <p>${item.answer}</p>
-      </div>
-    </div>
-  `).join("");
+  list.innerHTML = faq.questions
+    .map(
+      (item, i) => `
+        <div class="faq-item${i === 0 ? " active" : ""}" role="listitem">
+          <button
+            type="button"
+            class="faq-question"
+            aria-expanded="${i === 0 ? "true" : "false"}"
+            aria-controls="faq-answer-${i}"
+          >
+            <span>${item.question}</span>
+            <span class="faq-icon" aria-hidden="true">${PLUS_ICON}</span>
+          </button>
+          <div class="faq-answer" id="faq-answer-${i}" role="region">
+            <div class="faq-answer__inner">
+              <p>${item.answer}</p>
+            </div>
+          </div>
+        </div>
+      `
+    )
+    .join("");
 }
 
-// --- Coming Soon ---
-function renderComingSoon() {
-  const { comingSoon } = CONTENT;
-  if (!comingSoon) return;
-
-  setTextContent("coming-soon-badge",   comingSoon.badge);
-  setTextContent("coming-soon-title",   comingSoon.title);
-  setTextContent("coming-soon-tagline", comingSoon.tagline);
-
-  // Form submit — reuse logic yang sama dengan form utama
-  const form = document.getElementById("coming-soon-form");
-  if (!form) return;
-
-  const { form: formContent } = CONTENT;
-
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-
-    const nameInput = document.getElementById("cs-name");
-    const igInput   = document.getElementById("cs-instagram");
-    const nameErr   = document.getElementById("cs-name-error");
-    const igErr     = document.getElementById("cs-instagram-error");
-    const submitBtn = document.getElementById("cs-submit-btn");
-
-    // Reset error
-    nameErr.textContent = "";
-    igErr.textContent   = "";
-
-    let valid = true;
-
-    if (!nameInput.value.trim()) {
-      nameErr.textContent = formContent.errorName;
-      valid = false;
-    }
-
-    const igVal     = igInput.value.trim().replace(/^@/, "");
-    const igPattern = /^[\w.]+$/;
-    if (!igInput.value.trim()) {
-      igErr.textContent = formContent.errorInstagram;
-      valid = false;
-    } else if (!igPattern.test(igVal)) {
-      igErr.textContent = formContent.errorInstagramFormat;
-      valid = false;
-    }
-
-    if (!valid) return;
-
-    // Submit
-    submitBtn.disabled    = true;
-    submitBtn.textContent = formContent.submitButtonLoading;
-
-    try {
-      // Gunakan endpoint yang sama dengan form utama
-      const mainForm = document.getElementById("lead-form");
-      if (mainForm) {
-        // Trigger submit event pada form utama dengan data yang sama
-        document.getElementById("input-name").value      = nameInput.value.trim();
-        document.getElementById("input-instagram").value = "@" + igVal;
-        mainForm.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
-      }
-
-      // Tampilkan Thank You modal
-      const modal = document.getElementById("thankyou-modal");
-      if (modal) {
-        modal.classList.add("is-active");
-        modal.setAttribute("aria-hidden", "false");
-        document.body.style.overflow = "hidden";
-      }
-
-      form.reset();
-    } catch (err) {
-      igErr.textContent = formContent.errorSubmit;
-    } finally {
-      submitBtn.disabled    = false;
-      submitBtn.textContent = "Daftar Early Access";
-    }
-  });
-
-  // Privacy link
-  const privacyBtn = document.getElementById("cs-privacy-btn");
-  if (privacyBtn) {
-    privacyBtn.addEventListener("click", () => {
-      const modal = document.getElementById("privacy-modal");
-      if (modal) {
-        modal.classList.add("is-active");
-        modal.setAttribute("aria-hidden", "false");
-        document.body.style.overflow = "hidden";
-      }
-    });
-  }
-}
-
-// --- Footer ---
 function renderFooter() {
-  const { footer, brand, images } = CONTENT;
+  const { footer } = CONTENT;
 
-  // Logo footer
-  const footerLogo = document.getElementById("footer-logo");
-  if (footerLogo) {
-    footerLogo.innerHTML = createLogoHTML(images.logo, images.logoAlt, brand.name, "footer");
+  const wordmark = document.getElementById("footer-wordmark");
+  if (wordmark) {
+    wordmark.src = footer.logo;
+    wordmark.alt = footer.logoAlt;
   }
 
-  setTextContent("footer-brand-name",    brand.name);
-  setTextContent("footer-brand-tagline", brand.tagline);
-  setTextContent("footer-desc",          footer.description);
-  setTextContent("footer-nav-title",     footer.navTitle);
-  setTextContent("footer-contact-title", footer.contactTitle);
+  setText("footer-desc", footer.description);
+  setText("footer-social-title", footer.socialTitle);
+  setText("footer-contact-title", footer.contactTitle);
+  setText("footer-copyright", footer.copyright);
 
-  // Nav links
-  const footerNav = document.getElementById("footer-nav");
-  if (footerNav) {
-    footerNav.innerHTML = footer.navItems
-      .map(item => `<li><a href="${item.href}">${item.label}</a></li>`)
+  const socialList = document.getElementById("footer-social-list");
+  if (socialList) {
+    socialList.innerHTML = footer.socials
+      .map(
+        (s) => `
+          <li>
+            <a href="${s.href}" target="_blank" rel="noopener noreferrer" class="footer__link">
+              ${FOOTER_ICONS[s.platform] || ""}
+              <span>${s.label}</span>
+            </a>
+          </li>
+        `
+      )
       .join("");
   }
 
-  // Contact
-  const footerContact = document.getElementById("footer-contact");
-  if (footerContact) {
-    footerContact.innerHTML = footer.contactItems.map(item => `
+  const contactList = document.getElementById("footer-contact-list");
+  if (contactList) {
+    contactList.innerHTML = `
       <li>
-        <span>${item.icon}</span>
-        <a href="${item.href}" target="_blank" rel="noopener noreferrer">${item.value}</a>
+        <a href="mailto:${footer.email}" class="footer__link">
+          ${FOOTER_ICONS.email}
+          <span>${footer.email}</span>
+        </a>
       </li>
-    `).join("");
+    `;
   }
-
-  // Copyright — ganti {year} dengan tahun saat ini
-  const year = new Date().getFullYear();
-  setTextContent("footer-copyright", footer.copyright.replace("{year}", year));
-
-  // Privacy button di footer
-  const footerPrivacyBtn = document.getElementById("footer-privacy-btn");
-  if (footerPrivacyBtn) {
-    footerPrivacyBtn.textContent = footer.privacyPolicyLink;
-  }
-}
-
-// --- Update meta halaman ---
-function updatePageMeta() {
-  const { brand, images } = CONTENT;
-
-  document.title = brand.name + " — " + brand.tagline;
-
-  // Favicon — hanya set jika file ada di AVAILABLE_IMAGES, agar tidak 404
-  const favicon = document.getElementById("favicon");
-  if (favicon && AVAILABLE_IMAGES.has(images.favicon)) {
-    favicon.href = images.favicon;
-  }
-  // Jika favicon belum ada, biarkan default browser — tidak ada request 404
 }
 
 
 // ============================================================
-//  NAVBAR — Scroll effect & Hamburger menu
+//  NAVBAR — Glassmorphism Scroll, Adaptive Dark/Light & Mobile Toggle
 // ============================================================
-function initNavbar() {
-  const navbar = document.querySelector(".navbar");
+function initNavbarBehavior() {
+  const navbar = document.getElementById("navbar");
   const hamburger = document.getElementById("hamburger-btn");
   const mobileMenu = document.getElementById("navbar-mobile-menu");
+  const darkSections = [
+    document.getElementById("paket"),
+    document.querySelector(".site-footer"),
+  ].filter(Boolean);
 
-  // Tambah class "scrolled" saat halaman di-scroll
-  window.addEventListener("scroll", () => {
-    if (window.scrollY > 20) {
-      navbar.classList.add("scrolled");
-    } else {
-      navbar.classList.remove("scrolled");
+  const navLinks = Array.from(document.querySelectorAll(".navbar__menu a"));
+  const navTargets = navLinks
+    .map((a) => ({ link: a, target: document.querySelector(a.getAttribute("href")) }))
+    .filter((entry) => entry.target);
+
+  const updateNavbarState = () => {
+    const y = window.scrollY;
+    const isScrolled = y > 60;
+    navbar.classList.toggle("is-scrolled", isScrolled);
+
+    // Deteksi apakah tengah navbar (y + 38px) berada di atas section gelap
+    const probeY = 38;
+    const overDark = darkSections.some((sec) => {
+      const rect = sec.getBoundingClientRect();
+      return rect.top <= probeY && rect.bottom >= probeY;
+    });
+    navbar.classList.toggle("is-on-dark", isScrolled && overDark);
+
+    // Highlight active section link hanya saat benar-benar berada di section tujuan link
+    // Di section lain (USP, Pembatas, Area Layanan, Footer), tidak ada pill biru aktif
+    let activeHref = null;
+    const midProbe = window.innerHeight * 0.35;
+    navTargets.forEach(({ link, target }) => {
+      const rect = target.getBoundingClientRect();
+      if (rect.top <= midProbe && rect.bottom > midProbe) {
+        activeHref = link.getAttribute("href");
+      }
+    });
+    navLinks.forEach((a) => {
+      a.classList.toggle("is-active", activeHref !== null && a.getAttribute("href") === activeHref);
+    });
+  };
+
+  let ticking = false;
+  const onScroll = () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(() => {
+        updateNavbarState();
+        ticking = false;
+      });
     }
-  }, { passive: true });
+  };
 
-  // Toggle mobile menu
+  updateNavbarState();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", updateNavbarState, { passive: true });
+
+  // Mobile toggle
   if (hamburger && mobileMenu) {
+    const closeMenu = () => {
+      mobileMenu.classList.remove("open");
+      mobileMenu.setAttribute("aria-hidden", "true");
+      hamburger.classList.remove("active");
+      hamburger.setAttribute("aria-expanded", "false");
+    };
+
     hamburger.addEventListener("click", () => {
-      const isOpen = mobileMenu.classList.contains("open");
-      mobileMenu.classList.toggle("open", !isOpen);
-      hamburger.classList.toggle("active", !isOpen);
-      hamburger.setAttribute("aria-expanded", String(!isOpen));
+      const willOpen = !mobileMenu.classList.contains("open");
+      mobileMenu.classList.toggle("open", willOpen);
+      mobileMenu.setAttribute("aria-hidden", String(!willOpen));
+      hamburger.classList.toggle("active", willOpen);
+      hamburger.setAttribute("aria-expanded", String(willOpen));
     });
 
-    // Tutup menu saat link diklik
     mobileMenu.addEventListener("click", (e) => {
-      if (e.target.tagName === "A") {
-        mobileMenu.classList.remove("open");
-        hamburger.classList.remove("active");
-        hamburger.setAttribute("aria-expanded", "false");
+      if (e.target.closest("a")) closeMenu();
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!navbar.contains(e.target) && mobileMenu.classList.contains("open")) {
+        closeMenu();
       }
     });
   }
+}
+
+
+// ============================================================
+//  USP SCROLL REVEAL (IntersectionObserver, threshold 0.08, sekali)
+// ============================================================
+function initUSPReveal() {
+  const elements = Array.from(document.querySelectorAll(".usp-reveal"));
+  if (!elements.length) return;
+
+  const revealVisible = () => {
+    const cutoff = window.innerHeight * 0.96;
+    elements.forEach((el) => {
+      if (!el.classList.contains("is-visible") && el.getBoundingClientRect().top <= cutoff) {
+        el.classList.add("is-visible");
+      }
+    });
+  };
+
+  if (!("IntersectionObserver" in window)) {
+    elements.forEach((el) => el.classList.add("is-visible"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: "0px 0px -16px 0px" }
+  );
+
+  elements.forEach((el) => observer.observe(el));
+  window.addEventListener("scroll", revealVisible, { passive: true });
+  revealVisible();
+}
+
+
+// ============================================================
+//  PILIHAN PAKET — Sticky Horizontal Scroll (Desktop) & Swipe (Mobile)
+// ============================================================
+function initPackagesStickyScroll() {
+  const outer = document.getElementById("paket-sticky-outer");
+  const viewport = document.getElementById("paket-viewport");
+  const track = document.getElementById("paket-track");
+  const progressFill = document.getElementById("paket-progress-fill");
+  const counterEl = document.getElementById("paket-counter-current");
+  const dots = Array.from(document.querySelectorAll(".paket-dot"));
+  const cards = Array.from(document.querySelectorAll(".paket-card"));
+
+  if (!outer || !viewport || !track || !cards.length) return;
+
+  const totalCards = cards.length;
+  let currentIdx = -1;
+
+  const setActiveIndicator = (idx, progress) => {
+    const clamped = Math.max(0, Math.min(totalCards - 1, idx));
+    if (clamped !== currentIdx) {
+      currentIdx = clamped;
+      if (counterEl) counterEl.textContent = String(clamped + 1).padStart(2, "0");
+      dots.forEach((dot, i) => {
+        dot.classList.toggle("is-active", i === clamped);
+        dot.setAttribute("aria-selected", String(i === clamped));
+      });
+    }
+    if (progressFill && typeof progress === "number") {
+      const minPct = 100 / totalCards;
+      const pct = minPct + progress * (100 - minPct);
+      progressFill.style.width = `${pct.toFixed(2)}%`;
+    }
+  };
+
+  const getMaxTranslate = () => {
+    return Math.max(0, track.scrollWidth - viewport.clientWidth);
+  };
+
+  const updateDesktopHorizontal = () => {
+    if (window.innerWidth <= MOBILE_BREAKPOINT) {
+      track.style.transform = "";
+      return;
+    }
+
+    const rect = outer.getBoundingClientRect();
+    const scrollableDist = outer.offsetHeight - window.innerHeight;
+    if (scrollableDist <= 0) return;
+
+    const rawProgress = -rect.top / scrollableDist;
+    const progress = Math.max(0, Math.min(1, rawProgress));
+    const maxShift = getMaxTranslate();
+
+    track.style.transform = `translate3d(${(-progress * maxShift).toFixed(2)}px, 0, 0)`;
+
+    const activeIndex = Math.round(progress * (totalCards - 1));
+    setActiveIndicator(activeIndex, progress);
+  };
+
+  let rafPending = false;
+  const onScroll = () => {
+    if (!rafPending) {
+      rafPending = true;
+      requestAnimationFrame(() => {
+        updateDesktopHorizontal();
+        rafPending = false;
+      });
+    }
+  };
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", updateDesktopHorizontal, { passive: true });
+  updateDesktopHorizontal();
+
+  // Mobile native horizontal swipe sync
+  viewport.addEventListener(
+    "scroll",
+    () => {
+      if (window.innerWidth > MOBILE_BREAKPOINT) return;
+      const maxScroll = Math.max(1, viewport.scrollWidth - viewport.clientWidth);
+      const ratio = viewport.scrollLeft / maxScroll;
+      const idx = Math.round(ratio * (totalCards - 1));
+      setActiveIndicator(idx, ratio);
+    },
+    { passive: true }
+  );
+
+  // Klik dot untuk loncat langsung ke kartu tertentu
+  dots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      const idx = Number(dot.dataset.index);
+      if (window.innerWidth <= MOBILE_BREAKPOINT) {
+        const targetCard = cards[idx];
+        if (targetCard) {
+          targetCard.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        }
+      } else {
+        const outerTop = outer.getBoundingClientRect().top + window.scrollY;
+        const scrollableDist = outer.offsetHeight - window.innerHeight;
+        const targetScrollY = outerTop + (idx / (totalCards - 1)) * scrollableDist;
+        window.scrollTo({ top: targetScrollY, behavior: "smooth" });
+      }
+    });
+  });
+}
+
+
+// ============================================================
+//  CARA KERJA — Sticky Scrollytelling 50:50 (4 Langkah)
+// ============================================================
+function initHowItWorksStickyScroll() {
+  const outer = document.getElementById("ck-outer");
+  const steps = Array.from(document.querySelectorAll(".ck-step"));
+  const photos = Array.from(document.querySelectorAll(".ck-photo"));
+  const captionNum = document.getElementById("ck-caption-num");
+  const captionTitle = document.getElementById("ck-caption-title");
+
+  if (!outer || !steps.length) return;
+
+  const total = steps.length;
+  let activeIndex = 0;
+
+  const setActiveStep = (idx) => {
+    const clamped = Math.max(0, Math.min(total - 1, idx));
+    if (clamped === activeIndex) return;
+    activeIndex = clamped;
+
+    steps.forEach((stepEl, i) => {
+      const active = i === clamped;
+      stepEl.classList.toggle("is-active", active);
+      stepEl.setAttribute("aria-selected", String(active));
+    });
+
+    photos.forEach((photoEl, i) => {
+      photoEl.classList.toggle("is-active", i === clamped);
+    });
+
+    const stepData = CONTENT.howItWorks.steps[clamped];
+    if (stepData) {
+      if (captionNum) captionNum.textContent = stepData.number;
+      if (captionTitle) captionTitle.textContent = stepData.title;
+    }
+  };
+
+  const updateScroll = () => {
+    if (window.innerWidth <= MOBILE_BREAKPOINT) return;
+
+    const rect = outer.getBoundingClientRect();
+    const scrollableDist = outer.offsetHeight - window.innerHeight;
+    if (scrollableDist <= 0) return;
+
+    const progress = Math.max(0, Math.min(0.9999, -rect.top / scrollableDist));
+    const idx = Math.floor(progress * total);
+    setActiveStep(idx);
+  };
+
+  let rafPending = false;
+  const onScroll = () => {
+    if (!rafPending) {
+      rafPending = true;
+      requestAnimationFrame(() => {
+        updateScroll();
+        rafPending = false;
+      });
+    }
+  };
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", updateScroll, { passive: true });
+
+  // Klik tiap langkah untuk langsung loncat ke posisi langkah tsb
+  steps.forEach((stepEl) => {
+    stepEl.addEventListener("click", () => {
+      if (window.innerWidth <= MOBILE_BREAKPOINT) return;
+      const idx = Number(stepEl.dataset.stepIndex);
+      const outerTop = outer.getBoundingClientRect().top + window.scrollY;
+      const scrollableDist = outer.offsetHeight - window.innerHeight;
+      const targetProgress = (idx + 0.12) / total;
+      window.scrollTo({
+        top: outerTop + targetProgress * scrollableDist,
+        behavior: "smooth",
+      });
+    });
+  });
 }
 
 
 // ============================================================
 //  FAQ ACCORDION
 // ============================================================
-function initFAQ() {
-  // Gunakan event delegation karena elemen di-render secara dinamis
+function initFAQAccordion() {
   document.addEventListener("click", (e) => {
-    const questionBtn = e.target.closest(".faq-question");
-    if (!questionBtn) return;
+    const btn = e.target.closest(".faq-question");
+    if (!btn) return;
 
-    const faqItem = questionBtn.closest(".faq-item");
-    const isActive = faqItem.classList.contains("active");
+    const item = btn.closest(".faq-item");
+    const isActive = item.classList.contains("active");
 
-    // Tutup semua item lain
-    document.querySelectorAll(".faq-item.active").forEach(item => {
-      item.classList.remove("active");
-      item.querySelector(".faq-question").setAttribute("aria-expanded", "false");
+    document.querySelectorAll(".faq-item.active").forEach((openItem) => {
+      openItem.classList.remove("active");
+      const openBtn = openItem.querySelector(".faq-question");
+      if (openBtn) openBtn.setAttribute("aria-expanded", "false");
     });
 
-    // Buka item yang diklik (jika belum aktif)
     if (!isActive) {
-      faqItem.classList.add("active");
-      questionBtn.setAttribute("aria-expanded", "true");
+      item.classList.add("active");
+      btn.setAttribute("aria-expanded", "true");
     }
   });
 }
 
 
 // ============================================================
-//  FORM — Validasi dan Submit ke Google Sheets
-// ============================================================
-function initForm() {
-  const form = document.getElementById("early-access-form");
-  if (!form) return;
-
-  form.addEventListener("submit", handleFormSubmit);
-
-  // Hapus error saat user mulai mengetik
-  form.addEventListener("input", (e) => {
-    const input = e.target;
-    if (input.classList.contains("form-input")) {
-      clearFieldError(input);
-    }
-  });
-}
-
-async function handleFormSubmit(e) {
-  e.preventDefault();
-
-  const form       = e.currentTarget;
-  const nameInput  = document.getElementById("input-name");
-  const igInput    = document.getElementById("input-instagram");
-  const submitBtn  = document.getElementById("form-submit-btn");
-  const errorBox   = document.getElementById("form-submit-error");
-
-  // Reset error sebelum validasi baru
-  clearFieldError(nameInput);
-  clearFieldError(igInput);
-  if (errorBox) {
-    errorBox.classList.remove("visible");
-    errorBox.textContent = "";
-  }
-
-  // --- Validasi ---
-  const { form: formContent } = CONTENT;
-  let isValid = true;
-
-  const nameValue = nameInput.value.trim();
-  const igValue   = igInput.value.trim();
-
-  if (!nameValue) {
-    showFieldError(nameInput, "error-name", formContent.errorName);
-    isValid = false;
-  }
-
-  const igCleaned = igValue.replace(/^@/, ""); // Hapus @ di awal jika ada
-  const igRegex   = /^[a-zA-Z0-9._]{1,30}$/;
-
-  if (!igValue) {
-    showFieldError(igInput, "error-instagram", formContent.errorInstagram);
-    isValid = false;
-  } else if (!igRegex.test(igCleaned)) {
-    showFieldError(igInput, "error-instagram", formContent.errorInstagramFormat);
-    isValid = false;
-  }
-
-  if (!isValid) return;
-
-  // --- Cek apakah URL Apps Script sudah diisi ---
-  if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL === "GANTI_DENGAN_URL_APPS_SCRIPT_KAMU") {
-    // Mode demo: tampilkan thank you tanpa benar-benar kirim data
-    console.warn("⚠️ URL Apps Script belum dikonfigurasi. Menampilkan Thank You dalam mode demo.");
-    showThankYouModal();
-    form.reset();
-    return;
-  }
-
-  // --- Kirim data ke Google Sheets via Apps Script ---
-  submitBtn.disabled = true;
-  submitBtn.textContent = formContent.submitButtonLoading;
-
-  try {
-    const formData = new FormData();
-    formData.append("nama", nameValue);
-    formData.append("instagram", "@" + igCleaned);
-
-    /**
-     * CATATAN TEKNIS CORS — Google Apps Script:
-     * Google Apps Script tidak mendukung fetch() biasa karena CORS.
-     * Solusi: gunakan mode "no-cors" dengan FormData.
-     * Kita tidak bisa membaca respons — sukses diasumsikan jika tidak ada error jaringan.
-     */
-    await fetch(APPS_SCRIPT_URL, {
-      method: "POST",
-      mode: "no-cors",
-      body: formData,
-    });
-
-    showThankYouModal();
-    form.reset();
-
-  } catch (error) {
-    console.error("Form submission error:", error);
-    if (errorBox) {
-      errorBox.textContent = formContent.errorSubmit;
-      errorBox.classList.add("visible");
-    }
-  } finally {
-    submitBtn.disabled = false;
-    submitBtn.textContent = formContent.submitButton;
-  }
-}
-
-// Helper: tampilkan error di bawah input
-function showFieldError(input, errorId, message) {
-  input.classList.add("error");
-  const errorEl = document.getElementById(errorId);
-  if (errorEl) {
-    errorEl.textContent = message;
-    errorEl.classList.add("visible");
-  }
-}
-
-// Helper: hapus error di input
-function clearFieldError(input) {
-  input.classList.remove("error");
-  const errorEl = input.parentElement?.querySelector(".form-error");
-  if (errorEl) {
-    errorEl.classList.remove("visible");
-    errorEl.textContent = "";
-  }
-}
-
-
-// ============================================================
-//  MODALS — Thank You & Privacy Policy
+//  MODALS — Thank You & Kebijakan Privasi
 // ============================================================
 function initModals() {
   renderThankYouModal();
   renderPrivacyModal();
 
-  // Tutup modal saat klik overlay (area di luar kotak)
-  document.querySelectorAll(".modal-overlay").forEach(overlay => {
+  document.querySelectorAll(".modal-overlay").forEach((overlay) => {
     overlay.addEventListener("click", (e) => {
       if (e.target === overlay) closeModal(overlay.id);
     });
   });
 
-  // Tutup modal dengan tombol Escape
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      document.querySelectorAll(".modal-overlay.open").forEach(overlay => {
+      document.querySelectorAll(".modal-overlay.open").forEach((overlay) => {
         closeModal(overlay.id);
       });
-    }
-  });
-
-  // Event delegation untuk tombol buka Privacy Policy
-  document.addEventListener("click", (e) => {
-    if (e.target.id === "open-privacy-modal" || e.target.id === "footer-privacy-btn") {
-      openModal("privacy-modal");
     }
   });
 }
 
 function renderThankYouModal() {
   const { thankYou } = CONTENT;
-  const modal = document.getElementById("modal-body-thankyou");
-  if (!modal) return;
+  const body = document.getElementById("modal-body-thankyou");
+  if (!body) return;
 
-  modal.innerHTML = `
+  body.innerHTML = `
     <div class="modal-icon">🎉</div>
     <h2 class="modal-title">${thankYou.title}</h2>
     <p class="modal-message">${thankYou.message}</p>
     <p class="modal-submessage">${thankYou.subMessage}</p>
-    <button class="btn btn--primary btn--full btn--lg" onclick="closeModal('thankyou-modal')">
+    <button type="button" class="btn btn--primary btn--full" onclick="closeModal('thankyou-modal')">
       ${thankYou.closeButton}
     </button>
   `;
@@ -876,22 +924,26 @@ function renderThankYouModal() {
 
 function renderPrivacyModal() {
   const { privacyPolicy } = CONTENT;
-  const modal = document.getElementById("modal-body-privacy");
-  if (!modal) return;
+  const body = document.getElementById("modal-body-privacy");
+  if (!body) return;
 
-  const sectionsHTML = privacyPolicy.content.map(section => `
-    <div class="policy-section">
-      <h3>${section.heading}</h3>
-      <p>${section.text}</p>
-    </div>
-  `).join("");
+  const sectionsHTML = privacyPolicy.content
+    .map(
+      (sec) => `
+        <div class="policy-section">
+          <h3>${sec.heading}</h3>
+          <p>${sec.text}</p>
+        </div>
+      `
+    )
+    .join("");
 
-  modal.innerHTML = `
+  body.innerHTML = `
     <h2 class="modal-title">${privacyPolicy.title}</h2>
     <p class="modal-updated">Terakhir diperbarui: ${privacyPolicy.lastUpdated}</p>
     ${sectionsHTML}
     <div class="modal-footer-btn">
-      <button class="btn btn--primary" onclick="closeModal('privacy-modal')">
+      <button type="button" class="btn btn--primary" onclick="closeModal('privacy-modal')">
         ${privacyPolicy.closeButton}
       </button>
     </div>
@@ -902,7 +954,6 @@ function openModal(id) {
   const overlay = document.getElementById(id);
   if (overlay) {
     overlay.classList.add("open");
-    document.body.style.overflow = "hidden";
   }
 }
 
@@ -910,142 +961,18 @@ function closeModal(id) {
   const overlay = document.getElementById(id);
   if (overlay) {
     overlay.classList.remove("open");
-    document.body.style.overflow = "";
-  }
-}
-
-function showThankYouModal() {
-  openModal("thankyou-modal");
-}
-
-
-// ============================================================
-//  SCROLL TO FORM — Tombol "Daftar Early Access" di navbar
-//  Form sudah dihapus dari halaman. Tombol ini sekarang mengarah
-//  ke #faq (Page 6) agar pengguna tetap mendapat informasi.
-// ============================================================
-function scrollToForm() {
-  const target = document.getElementById("faq");
-  if (target) {
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 }
 
 
 // ============================================================
-//  SCROLL ANIMATION
+//  EARLY ACCESS FORM (JSON-P Submit — Existing Logic Preserved)
 // ============================================================
-function initScrollAnimation() {
-  if (!("IntersectionObserver" in window)) {
-    document.querySelectorAll("[data-animate]").forEach(el => {
-      el.classList.add("animated");
-    });
-    return;
-  }
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("animated");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.12 }
-  );
-
-  const observeNewElements = () => {
-    document.querySelectorAll("[data-animate]:not(.animated)").forEach(el => {
-      observer.observe(el);
-    });
-  };
-
-  observeNewElements();
-
-  // Re-observe saat DOM berubah (setelah render dinamis selesai)
-  const mutationObserver = new MutationObserver(observeNewElements);
-  mutationObserver.observe(document.body, { childList: true, subtree: true });
-}
-
-
-// ============================================================
-//  HELPER FUNCTIONS
-// ============================================================
-
-function setTextContent(id, text) {
-  const el = document.getElementById(id);
-  if (el) el.textContent = text;
-}
-
-function setAttr(id, attr, value) {
-  const el = document.getElementById(id);
-  if (el) el.setAttribute(attr, value);
-}
-
-/**
- * createLogoHTML — Buat HTML tag <img> logo dengan fallback placeholder teks.
- * Jika file logo gagal dimuat, placeholder "DS" akan muncul menggantikannya.
- */
-function createLogoHTML(src, alt, brandName, context) {
-  const isFooter = context === "footer";
-  const imgClass = isFooter ? "footer__brand-logo" : "navbar__logo-img";
-
-  return `
-    <img
-      src="${src}"
-      alt="${alt}"
-      class="${imgClass}"
-      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-    >
-    <div class="logo-placeholder" style="display:none;">
-      <div class="logo-placeholder__icon">DS</div>
-      <div class="logo-placeholder__text">
-        ${brandName}
-        <span>Dapur Sepekan</span>
-      </div>
-    </div>
-  `;
-}
-
-/**
- * createImageHTML — Buat HTML gambar untuk hero section (mobile).
- * Jika file gambar gagal dimuat, placeholder dengan ikon dan teks akan muncul.
- */
-function createImageHTML(src, alt, wrapperClass, imgClass, placeholderClass, icon, placeholderText) {
-  return `
-    <div class="${wrapperClass}" id="hero-img-inner">
-      <img
-        src="${src}"
-        alt="${alt}"
-        class="${imgClass}"
-        onerror="this.style.display='none'; document.getElementById('hero-img-placeholder').style.display='flex';"
-      >
-      <div class="${placeholderClass}" id="hero-img-placeholder" style="display:none;">
-        <span class="placeholder-icon">${icon}</span>
-        <p>${placeholderText}</p>
-      </div>
-    </div>
-  `;
-}
-
-// ============================================================
-//  SECTION 5 — FORM EARLY ACCESS  (JSON-P submit)
-//  Semua fungsi menggunakan prefix s5 untuk menghindari konflik
-//  dengan fungsi lain di file ini.
-// ============================================================
-
-/**
- * initSection5Form — Daftarkan event listener ke form Section 5.
- * Dipanggil dari DOMContentLoaded. Null-safe: jika form tidak ada di halaman,
- * fungsi ini diam saja tanpa error.
- */
 function initSection5Form() {
   const form = document.getElementById("s5-early-access-form");
   if (!form) return;
 
-  // Hapus state error saat pengguna mulai mengetik ulang
-  form.addEventListener("input", function(ev) {
+  form.addEventListener("input", (ev) => {
     if (ev.target.classList.contains("s5-input")) {
       clearS5FieldError(ev.target);
     }
@@ -1054,42 +981,32 @@ function initSection5Form() {
   form.addEventListener("submit", handleS5FormSubmit);
 }
 
-/**
- * handleS5FormSubmit — Handler utama submit form Section 5.
- *
- * Alur:
- *   1. Reset semua state UI
- *   2. Validasi & sanitasi input (trim, cek format)
- *   3. Set loading state — cegah submit ganda via submitBtn.disabled
- *   4. Panggil submitViaJSONP dan tunggu konfirmasi nyata dari server
- *   5. Jika sukses: reset form, tampilkan pesan sukses hijau
- *   6. Jika gagal/timeout: tampilkan error, JANGAN reset form
- *   7. Finally: kembalikan tombol ke normal (timeout bukan sukses)
- */
 async function handleS5FormSubmit(ev) {
   ev.preventDefault();
 
-  const form      = ev.currentTarget;
+  const form = ev.currentTarget;
   const nameInput = document.getElementById("s5-input-name");
-  const igInput   = document.getElementById("s5-input-instagram");
+  const igInput = document.getElementById("s5-input-instagram");
   const submitBtn = document.getElementById("s5-submit-btn");
-  const errorBox  = document.getElementById("s5-submit-error");
+  const errorBox = document.getElementById("s5-submit-error");
   const successEl = document.getElementById("s5-success-msg");
 
-  // Reset semua state UI sebelum proses baru
   clearS5FieldError(nameInput);
   clearS5FieldError(igInput);
-  if (errorBox)  { errorBox.classList.remove("visible");  errorBox.textContent  = ""; }
-  if (successEl) { successEl.classList.remove("visible"); successEl.textContent = ""; }
+  if (errorBox) {
+    errorBox.classList.remove("visible");
+    errorBox.textContent = "";
+  }
+  if (successEl) {
+    successEl.classList.remove("visible");
+    successEl.textContent = "";
+  }
 
-  // ── Validasi — trim spasi di awal dan akhir ──────────────────
   const nameValue = nameInput.value.trim();
-  const igRaw     = igInput.value.trim();
-  const igClean   = igRaw.replace(/^@+/, "");   // hapus semua @ di awal
-
-  // Format username: huruf, angka, titik, underscore, maks 30 karakter
+  const igRaw = igInput.value.trim();
+  const igClean = igRaw.replace(/^@+/, "");
   const igRegex = /^[a-zA-Z0-9._]{1,30}$/;
-  let   valid   = true;
+  let valid = true;
 
   if (!nameValue) {
     showS5FieldError(nameInput, "s5-error-name", "Nama tidak boleh kosong.");
@@ -1103,151 +1020,152 @@ async function handleS5FormSubmit(ev) {
     showS5FieldError(igInput, "s5-error-ig", "Username Instagram tidak boleh kosong.");
     valid = false;
   } else if (!igRegex.test(igClean)) {
-    showS5FieldError(igInput, "s5-error-ig",
-      "Format tidak valid. Gunakan huruf, angka, titik, atau underscore (maks 30 karakter).");
+    showS5FieldError(
+      igInput,
+      "s5-error-ig",
+      "Format tidak valid. Gunakan huruf, angka, titik, atau underscore (maks 30 karakter)."
+    );
     valid = false;
   }
 
   if (!valid) return;
 
-  // ── Loading state — cegah submit ganda ───────────────────────
-  submitBtn.disabled    = true;
+  submitBtn.disabled = true;
   submitBtn.textContent = "Mengirim...";
 
   try {
-    // submitViaJSONP menunggu konfirmasi NYATA dari server.
-    // Promise hanya resolve jika Apps Script mengembalikan {status:"success"}
-    // setelah appendRow berhasil dieksekusi.
     await submitViaJSONP(nameValue, igClean);
 
-    // ── SUKSES NYATA ─────────────────────────────────────────
-    // Hanya sampai di sini jika server mengkonfirmasi data tersimpan.
     form.reset();
     if (successEl) {
       successEl.textContent =
-        "✅ Berhasil didaftarkan! Kami akan menghubungi kamu saat Dapur Sepekan launching.";
+        "Berhasil didaftarkan! Kami akan menghubungi kamu saat Dapur Sepekan launching.";
       successEl.classList.add("visible");
     }
-
+    openModal("thankyou-modal");
   } catch (err) {
-    // ── ERROR atau TIMEOUT ────────────────────────────────────
-    // Tampilkan pesan error. Form TIDAK direset agar pengguna
-    // bisa memperbaiki dan mencoba lagi tanpa mengisi ulang.
-    console.error("[S5 Form]", err.message);
+    console.error("[Early Access Form]", err.message);
     if (errorBox) {
       errorBox.textContent = err.message || "Gagal mengirim. Silakan coba lagi.";
       errorBox.classList.add("visible");
     }
-
   } finally {
-    // Selalu kembalikan tombol ke normal.
-    // Timeout masuk ke catch (bukan sukses) — finally hanya mengembalikan tombol.
-    submitBtn.disabled    = false;
+    submitBtn.disabled = false;
     submitBtn.textContent = "Daftar Early Access";
   }
 }
 
-/**
- * submitViaJSONP — Kirim data ke Apps Script via JSON-P dan tunggu konfirmasi nyata.
- *
- * Cara kerja:
- *   1. Generate nama callback unik: "dsS5cb_<timestamp>_<random>"
- *   2. Daftarkan sebagai fungsi global sementara di window
- *   3. Inject <script src="GAS_URL?callback=...&nama=..."> ke <head>
- *   4. Browser mendownload dan mengeksekusi respons Apps Script:
- *        dsS5cb_1234({status:"success",...})
- *      HANYA setelah appendRow selesai tanpa exception di server
- *   5. window["dsS5cb_1234"] terpanggil → resolve atau reject Promise
- *   6. cleanup() dipanggil: hapus window[cbName] dan script tag dari DOM
- *
- * Timeout:
- *   15 detik — jika tidak ada respons, reject dengan pesan timeout.
- *   Timeout bukan sukses: form tidak direset (handleS5FormSubmit menanganinya).
- *
- * Keterbatasan (didokumentasikan dengan jujur):
- *   - Data dikirim via URL query string (GET), bukan request body
- *   - URL dengan nama + username muncul di browser history dan server log Google
- *   - Acceptable untuk nama + username Instagram (bukan password atau data keuangan)
- *   - Jika butuh POST body + konfirmasi nyata → diperlukan proxy serverless
- *     (contoh: Vercel Edge Function ~15 baris, lihat README.md)
- *
- * @param {string} nama     - Nama pendaftar (sudah di-trim, panjang max 100)
- * @param {string} username - Username Instagram tanpa @ (sudah di-trim, panjang max 30)
- * @returns {Promise}       - Resolve jika server konfirmasi sukses, reject jika error/timeout
- */
 function submitViaJSONP(nama, username) {
-  return new Promise(function(resolve, reject) {
-    // Nama callback unik per submit — hindari tabrakan jika user submit berulang cepat
+  return new Promise((resolve, reject) => {
     const cbName = "dsS5cb_" + Date.now() + "_" + Math.floor(Math.random() * 9999);
-    let   timerId;
+    let timerId;
 
-    // cleanup: hapus global callback dan <script> tag dari DOM
-    const cleanup = function() {
-      try { delete window[cbName]; } catch (_) {}
+    const cleanup = () => {
+      try {
+        delete window[cbName];
+      } catch (_) {}
       const el = document.getElementById(cbName);
       if (el) el.remove();
       clearTimeout(timerId);
     };
 
-    // Callback global yang akan dipanggil Apps Script saat respons tiba
-    // Didefinisikan SEBELUM script tag diinject
-    window[cbName] = function(data) {
+    window[cbName] = (data) => {
       cleanup();
       if (data && data.status === "success") {
         resolve(data);
       } else {
-        // Server merespons tapi melaporkan error (validasi gagal, ID salah, dll.)
-        reject(new Error(
-          (data && data.message) ? data.message : "Server menolak permintaan."
-        ));
+        reject(new Error((data && data.message) ? data.message : "Server menolak permintaan."));
       }
     };
 
-    // Timeout 15 detik
-    timerId = setTimeout(function() {
+    timerId = setTimeout(() => {
       cleanup();
-      reject(new Error(
-        "Waktu tunggu habis (15 detik). Periksa koneksi internet dan coba lagi."
-      ));
+      reject(new Error("Waktu tunggu habis (15 detik). Periksa koneksi internet dan coba lagi."));
     }, 15000);
 
-    // Build URL — URLSearchParams otomatis encode karakter spesial
     const params = new URLSearchParams({
       callback: cbName,
-      nama:     nama,
-      username: username,
-      sumber:   "Dapur Sepekan Website",
+      nama,
+      username,
+      sumber: "Dapur Sepekan Website",
     });
 
-    // Inject <script> ke <head> — trigger HTTP GET ke Apps Script
-    const script   = document.createElement("script");
-    script.id      = cbName;
-    script.src     = SECTION5_APPS_SCRIPT_URL + "?" + params.toString();
-    script.onerror = function() {
-      // Network error: DNS gagal, server tidak terjangkau, dsb.
+    const script = document.createElement("script");
+    script.id = cbName;
+    script.src = SECTION5_APPS_SCRIPT_URL + "?" + params.toString();
+    script.onerror = () => {
       cleanup();
-      reject(new Error(
-        "Tidak dapat terhubung ke server. Pastikan koneksi internet aktif."
-      ));
+      reject(new Error("Tidak dapat terhubung ke server. Pastikan koneksi internet aktif."));
     };
     document.head.appendChild(script);
   });
 }
 
-// ── Helper: tampilkan error di bawah input ────────────────────────
 function showS5FieldError(input, errorId, msg) {
   input.classList.add("error");
   const el = document.getElementById(errorId);
-  if (el) { el.textContent = msg; el.classList.add("visible"); }
+  if (el) {
+    el.textContent = msg;
+    el.classList.add("visible");
+  }
 }
 
-// ── Helper: hapus error dari input ───────────────────────────────
 function clearS5FieldError(input) {
   input.classList.remove("error");
-  // Cari elemen error terdekat di parent .s5-field
   const parent = input.closest ? input.closest(".s5-field") : input.parentElement;
   if (parent) {
     const el = parent.querySelector(".s5-field-error");
-    if (el) { el.classList.remove("visible"); el.textContent = ""; }
+    if (el) {
+      el.classList.remove("visible");
+      el.textContent = "";
+    }
   }
+}
+
+
+// ============================================================
+//  GENERIC SCROLL REVEAL
+// ============================================================
+function initScrollAnimation() {
+  const targets = Array.from(document.querySelectorAll("[data-animate]"));
+  if (!targets.length) return;
+
+  const revealInView = () => {
+    const cutoff = window.innerHeight * 0.96;
+    targets.forEach((el) => {
+      if (!el.classList.contains("animated") && el.getBoundingClientRect().top <= cutoff) {
+        el.classList.add("animated");
+      }
+    });
+  };
+
+  if (!("IntersectionObserver" in window)) {
+    targets.forEach((el) => el.classList.add("animated"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("animated");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.06, rootMargin: "0px 0px -16px 0px" }
+  );
+
+  targets.forEach((el) => observer.observe(el));
+  window.addEventListener("scroll", revealInView, { passive: true });
+  revealInView();
+}
+
+
+// ============================================================
+//  HELPER
+// ============================================================
+function setText(id, text) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = text;
 }

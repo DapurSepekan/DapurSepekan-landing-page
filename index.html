@@ -4,340 +4,337 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- Judul halaman & meta — diisi otomatis oleh script.js dari content.js -->
-  <title>Dapur Sepekan — Segera Hadir</title>
-  <meta name="description" content="Dapur Sepekan — Solusi makanan rumahan mingguan untuk keluarga urban. Segera hadir. Daftar Early Access sekarang." />
+  <!-- Google Tag Manager -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KKJWTH5X"></script>
+  <!-- End Google Tag Manager -->
 
-  <!-- Open Graph (untuk preview link di media sosial) -->
-  <meta property="og:title" content="Dapur Sepekan — Segera Hadir" />
-  <meta property="og:description" content="Solusi makanan rumahan mingguan untuk keluarga. Daftar Early Access sekarang." />
+  <!-- Google tag (gtag.js) — GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LFHV2QHZTC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LFHV2QHZTC');
+  </script>
+  <!-- End Google tag (gtag.js) -->
+
+  <title>Dapur Sepekan — Your Family Weekly Home-Cooked Meal Solution</title>
+  <meta
+    name="description"
+    content="Dapur Sepekan — Solusi makanan rumahan mingguan untuk keluarga urban yang sibuk. Praktis, higienis, dan bergizi. Daftar Early Access sekarang."
+  />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Dapur Sepekan — Your Family Weekly Home-Cooked Meal Solution" />
+  <meta property="og:description" content="Solusi makanan rumahan mingguan untuk keluarga. Praktis, higienis, dan bergizi." />
   <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/hero-dapur-sepekan.jpg" />
 
-  <!-- Favicon — diatur oleh script.js hanya jika file sudah ada di assets/ -->
-  <!-- <link id="favicon" rel="icon" type="image/png" href="assets/favicon.png" /> -->
+  <!-- Favicon -->
+  <link id="favicon" rel="icon" type="image/png" href="assets/favicon.png" />
 
-  <!-- Google Fonts — Plus Jakarta Sans (body) + Fredoka One (headline hero) -->
+  <!-- Google Fonts — Plus Jakarta Sans (UI & body) + Fredoka (display headline hero) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
     rel="stylesheet"
   />
 
-  <!-- Stylesheet utama -->
+  <!-- Stylesheet Utama -->
   <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
 
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KKJWTH5X"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
   <!-- =========================================================
-       NAVBAR
+       NAVBAR — Transparan di atas Hero, Glassmorphism saat scroll
        ========================================================= -->
-  <nav class="navbar" role="navigation" aria-label="Navigasi utama">
-    <div class="container">
-      <div class="navbar__inner">
+  <header class="navbar" id="navbar" role="banner">
+    <nav class="navbar__bar" aria-label="Navigasi utama">
 
-        <!-- Logo -->
-        <a href="#beranda" class="navbar__logo" aria-label="Dapur Sepekan - Beranda">
-          <div id="navbar-logo">
-            <!-- Logo diisi oleh script.js -->
-          </div>
-        </a>
+      <!-- Logo mobile (hanya tampil di mobile < 768px agar desktop tetap centered murni) -->
+      <a href="#beranda" class="navbar__mobile-brand" aria-label="Dapur Sepekan - Beranda">
+        <img
+          src="assets/logo-dapur-sepekan-white.png"
+          alt="Dapur Sepekan"
+          class="navbar__brand-img navbar__brand-img--white"
+        />
+        <img
+          src="assets/logo-dapur-sepekan.png"
+          alt="Dapur Sepekan"
+          class="navbar__brand-img navbar__brand-img--dark"
+        />
+      </a>
 
-        <!-- Menu desktop -->
-        <ul class="navbar__menu" id="navbar-menu-desktop" role="list">
-          <!-- Diisi oleh script.js -->
-        </ul>
+      <!-- Centered Desktop Links + CTA -->
+      <ul class="navbar__menu" id="navbar-menu-desktop" role="list">
+        <!-- Diisi oleh script.js dari content.js -->
+      </ul>
 
-        <!-- Tombol CTA desktop -->
-        <div class="navbar__cta">
-          <button class="btn btn--primary js-navbar-cta" onclick="scrollToForm()">
-            Daftar Early Access
-          </button>
-        </div>
+      <a href="#area-layanan" class="navbar__cta js-navbar-cta">
+        Daftar Sekarang
+      </a>
 
-        <!-- Tombol hamburger (mobile) -->
-        <button
-          class="navbar__hamburger"
-          id="hamburger-btn"
-          aria-label="Buka menu navigasi"
-          aria-expanded="false"
-          aria-controls="navbar-mobile-menu"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
+      <!-- Hamburger Button (Mobile) -->
+      <button
+        type="button"
+        class="navbar__hamburger"
+        id="hamburger-btn"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        aria-controls="navbar-mobile-menu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
 
-      </div><!-- /.navbar__inner -->
-    </div><!-- /.container -->
+    </nav>
 
-    <!-- Menu mobile (muncul saat hamburger diklik) -->
-    <div class="navbar__mobile-menu" id="navbar-mobile-menu" role="menu">
-      <ul id="navbar-menu-mobile">
+    <!-- Dropdown Mobile Menu -->
+    <div class="navbar__mobile-menu" id="navbar-mobile-menu" role="menu" aria-hidden="true">
+      <ul id="navbar-menu-mobile" role="list">
         <!-- Diisi oleh script.js -->
       </ul>
       <div class="navbar__mobile-cta">
-        <button class="btn btn--primary btn--full js-navbar-cta" onclick="scrollToForm(); document.getElementById('navbar-mobile-menu').classList.remove('open');">
-          Daftar Early Access
-        </button>
+        <a href="#area-layanan" class="btn btn--primary btn--full js-mobile-close js-navbar-cta">
+          Daftar Sekarang
+        </a>
       </div>
     </div>
-
-  </nav><!-- /.navbar -->
+  </header>
 
 
   <!-- =========================================================
-       HERO SECTION  (Page 1)
-       Layout mengikuti referensi:
-       - Background: gradient putih/terang di kiri → foto dapur biru di kanan
-       - Kolom kiri: semua teks, badge produk
-       - Kolom kanan: foto produk makanan (bottom-aligned)
-       - Tombol CTA oranye di bawah area produk
-       - TIDAK ADA lead form di Page 1
+       1. HERO SECTION — Foto Bersih Full-Bleed + Teks HTML Tajam
        ========================================================= -->
-  <section id="beranda" aria-label="Hero - Dapur Sepekan">
-
-    <!-- Background foto dapur — diisi via CSS background-image -->
-    <!-- File: assets/hero-bg.jpg — uncomment di style.css setelah file tersedia -->
-    <div class="hero__bg" aria-hidden="true"></div>
+  <section id="beranda" class="hero" aria-label="Beranda Dapur Sepekan">
+    <div class="hero__media" aria-hidden="true">
+      <img
+        id="hero-img"
+        class="hero__img"
+        src="assets/hero-dapur-sepekan.jpg"
+        alt="Dapur Sepekan — Paket langganan lauk rumahan siap saji dalam kemasan vakum"
+        fetchpriority="high"
+      />
+      <div class="hero__scrim"></div>
+    </div>
 
     <div class="container hero__container">
-      <div class="hero__grid">
-
-        <!-- ── KOLOM KIRI: Semua teks ── -->
-        <div class="hero__content">
-
-          <!-- Badge "– COMING SOON" -->
-          <span class="hero__badge" id="hero-badge">Coming Soon</span>
-
-          <!-- Eyebrow oranye uppercase -->
-          <p class="hero__eyebrow" id="hero-eyebrow"><!-- diisi script.js --></p>
-
-          <!-- Headline: "A new way to enjoy" (line 1, navy)
-                         "family meals"       (line 2, oranye italic + underline) -->
-          <h1 class="hero__headline" id="hero-headline">
-            <!-- diisi script.js -->
-          </h1>
-
-          <!-- Sub-headline navy bold -->
-          <p class="hero__subhead" id="hero-subhead"><!-- diisi script.js --></p>
-
-          <!-- Kalimat pengenalan brand -->
-          <p class="hero__intro" id="hero-intro"><!-- diisi script.js --></p>
-
-          <!-- Deskripsi paragraf -->
-          <p class="hero__description" id="hero-description"><!-- diisi script.js --></p>
-
-          <!-- 3 Badge: Halal, Tanpa MSG, Tanpa Bahan Pengawet -->
-          <!-- ⚠️ Lihat content.js sebelum mengaktifkan klaim yang belum dikonfirmasi -->
-          <div class="hero__badges" id="hero-product-badges">
-            <!-- diisi script.js -->
-          </div>
-
-        </div><!-- /.hero__content -->
-
-        <!-- ── KOLOM KANAN: Gambar produk makanan ── -->
-        <div class="hero__product-col">
-          <div class="hero__product" id="hero-product-container">
-            <!-- Diisi script.js — gambar referensi dipotong bagian produknya -->
-          </div>
-
-          <!-- Tombol CTA di bawah produk (kanan bawah seperti referensi) -->
-          <div class="hero__cta-wrap">
-            <a
-              id="hero-cta-btn"
-              href="#area-layanan"
-              class="btn btn--hero-cta"
-              aria-label="Daftar menjadi yang pertama"
-            ><!-- diisi script.js --></a>
-          </div>
-        </div><!-- /.hero__product-col -->
-
-      </div><!-- /.hero__grid -->
-    </div><!-- /.hero__container -->
-
-  </section><!-- /#beranda -->
+      <div class="hero__content">
+        <span class="hero__badge" id="hero-badge">COMING SOON</span>
+        <p class="hero__eyebrow" id="hero-eyebrow">YOUR FAMILY HOME-COOKED MEAL SOLUTION</p>
+        <h1 class="hero__headline" id="hero-headline">
+          <span class="hero__line-white">A NEW WAY TO</span>
+          <span class="hero__line-white">ENJOY</span>
+          <span class="hero__line-orange">FAMILY MEALS!</span>
+        </h1>
+        <p class="hero__subhead" id="hero-subhead">
+          Stress Setiap Hari Mikirin Menu? Saatnya Punya Solusi!
+        </p>
+        <p class="hero__intro" id="hero-intro">
+          Kenalan yuk dengan Dapur Sepekan!
+        </p>
+        <p class="hero__desc" id="hero-desc">
+          Solusi family meal prep mingguan dengan pilihan porsi yang beragam dan fleksibel, mudah disimpan dan disajikan kapan saja. Serasa punya home chef sendiri!
+        </p>
+        <div class="hero__actions">
+          <a href="#area-layanan" id="hero-cta-btn" class="hero__cta-btn">
+            <span id="hero-cta-label">Daftar menjadi yang pertama!</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
 
   <!-- =========================================================
-       TANTANGAN KELUARGA (Page 2)
-       Hanya berisi: headline + 3 kartu tantangan.
-       Tidak ada label badge, paragraf pembuka, atau banner CTA.
+       2. UNIQUE SELLING POINT (USP) — 3 Kiri + Produk Tengah + 3 Kanan
        ========================================================= -->
-  <section id="tantangan" aria-label="Tantangan Keluarga">
+  <section id="usp" class="usp-section" aria-label="Keunggulan Dapur Sepekan">
     <div class="container">
-
-      <div class="challenges__header" data-animate>
-        <h2 class="challenges__title" id="challenges-title">
-          <!-- Diisi oleh script.js -->
+      <header class="usp__header usp-reveal">
+        <h2 class="usp__title" id="usp-title">
+          <span>Mengatur Menu Keluarga Setiap Hari</span>
+          <span>Memang Nggak Selalu Mudah!</span>
         </h2>
-      </div>
+      </header>
 
-      <!-- Grid 3 kartu tantangan — diisi oleh script.js -->
-      <div class="challenges__grid" id="challenges-grid">
-        <!-- Diisi oleh script.js -->
-      </div>
-
-    </div>
-  </section><!-- /#tantangan -->
-
-
-  <!-- =========================================================
-       CARA KERJA
-       ========================================================= -->
-  <section id="cara-kerja" aria-label="Cara Kerja Dapur Sepekan">
-    <div class="container">
-
-      <div class="section-header section-header--center" data-animate>
-        <span class="section-badge" id="how-badge">Cara Kerja</span>
-        <h2 class="section-title" id="how-title">Semudah Ini Menikmati Makanan Rumahan</h2>
-        <p class="section-subtitle" id="how-subtitle">
+      <div class="usp__grid">
+        <!-- Kolom Kiri (3 poin) -->
+        <div class="usp__col usp__col--left" id="usp-col-left">
           <!-- Diisi oleh script.js -->
-        </p>
-      </div>
+        </div>
 
-      <!-- Grid langkah-langkah — diisi oleh script.js -->
-      <div class="steps-grid" id="steps-grid" role="list">
-        <!-- Diisi oleh script.js -->
-      </div>
+        <!-- Kolom Tengah (Hanya foto produk) -->
+        <div class="usp__center usp-reveal" style="--reveal-delay: 120ms;">
+          <img
+            id="usp-product-img"
+            class="usp__product-img"
+            src="assets/usp-product.png"
+            alt="Paket Solo Dapur Sepekan — Garlic Asian Beef dengan nasi hangat"
+            loading="lazy"
+          />
+        </div>
 
-    </div>
-  </section><!-- /#cara-kerja -->
-
-
-  <!-- =========================================================
-       PAKET LANGGANAN
-       ========================================================= -->
-  <section id="paket" aria-label="Paket Langganan Dapur Sepekan">
-
-    <!-- Ornamen dekoratif — semua aria-hidden dan pointer-events:none
-         agar tidak mempengaruhi aksesibilitas atau interaksi accordion -->
-
-    <!-- Lengkung navy kiri atas -->
-    <svg class="paket-deco paket-deco--arc-tl" aria-hidden="true" focusable="false"
-      viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
-      <path d="M0 320 C80 280, 160 160, 320 0" fill="none" stroke="#1B2A4A" stroke-width="1.5" opacity="0.18"/>
-      <path d="M0 300 C90 255, 170 140, 300 0" fill="none" stroke="#1B2A4A" stroke-width="1" opacity="0.10"/>
-    </svg>
-
-    <!-- Lengkung navy kanan bawah -->
-    <svg class="paket-deco paket-deco--arc-br" aria-hidden="true" focusable="false"
-      viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
-      <path d="M320 0 C240 40, 160 160, 0 320" fill="none" stroke="#1B2A4A" stroke-width="1.5" opacity="0.18"/>
-      <path d="M320 20 C230 65, 150 180, 20 320" fill="none" stroke="#1B2A4A" stroke-width="1" opacity="0.10"/>
-    </svg>
-
-    <!-- Ornamen line-art kiri bawah: daun & ranting -->
-    <svg class="paket-deco paket-deco--flora-l" aria-hidden="true" focusable="false"
-      viewBox="0 0 200 320" xmlns="http://www.w3.org/2000/svg">
-      <!-- Ranting utama -->
-      <path d="M60 320 Q80 240 100 180 Q120 120 140 80" fill="none" stroke="#C4A882" stroke-width="1.5" opacity="0.45"/>
-      <!-- Daun kiri -->
-      <path d="M100 180 Q70 155 55 130 Q80 128 100 180Z" fill="#C4A882" opacity="0.22"/>
-      <path d="M100 180 Q68 162 56 138" fill="none" stroke="#C4A882" stroke-width="1" opacity="0.35"/>
-      <!-- Daun kanan -->
-      <path d="M118 148 Q148 125 165 100 Q142 110 118 148Z" fill="#C4A882" opacity="0.22"/>
-      <path d="M118 148 Q148 128 162 103" fill="none" stroke="#C4A882" stroke-width="1" opacity="0.35"/>
-      <!-- Daun kecil -->
-      <path d="M130 115 Q155 98 165 75 Q145 88 130 115Z" fill="#C4A882" opacity="0.18"/>
-      <!-- Lingkaran buah kecil -->
-      <circle cx="88" cy="210" r="6" fill="#C4A882" opacity="0.20"/>
-      <circle cx="72" cy="250" r="4" fill="#C4A882" opacity="0.18"/>
-    </svg>
-
-    <!-- Ornamen line-art kanan: irisan sayuran & daun -->
-    <svg class="paket-deco paket-deco--flora-r" aria-hidden="true" focusable="false"
-      viewBox="0 0 200 400" xmlns="http://www.w3.org/2000/svg">
-      <!-- Ranting -->
-      <path d="M140 0 Q120 60 100 130 Q85 190 90 280" fill="none" stroke="#C4A882" stroke-width="1.5" opacity="0.45"/>
-      <!-- Daun kanan atas -->
-      <path d="M118 60 Q155 40 170 15 Q145 30 118 60Z" fill="#C4A882" opacity="0.22"/>
-      <path d="M118 60 Q152 42 168 18" fill="none" stroke="#C4A882" stroke-width="1" opacity="0.35"/>
-      <!-- Daun kiri -->
-      <path d="M105 110 Q70 95 52 70 Q75 80 105 110Z" fill="#C4A882" opacity="0.22"/>
-      <!-- Irisan lingkaran (tomat/sayuran) -->
-      <circle cx="88" cy="175" r="20" fill="none" stroke="#C4A882" stroke-width="1.2" opacity="0.28"/>
-      <line x1="68" y1="175" x2="108" y2="175" stroke="#C4A882" stroke-width="0.8" opacity="0.22"/>
-      <line x1="88" y1="155" x2="88" y2="195" stroke="#C4A882" stroke-width="0.8" opacity="0.22"/>
-      <circle cx="88" cy="175" r="8" fill="#C4A882" opacity="0.12"/>
-      <!-- Daun bawah -->
-      <path d="M94 240 Q125 220 138 195 Q112 212 94 240Z" fill="#C4A882" opacity="0.20"/>
-    </svg>
-
-    <!-- Aksen oranye kecil — kiri atas -->
-    <svg class="paket-deco paket-deco--accent-tl" aria-hidden="true" focusable="false"
-      viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
-      <line x1="8" y1="8" x2="30" y2="8" stroke="#E8662A" stroke-width="2.5" stroke-linecap="round" opacity="0.60"/>
-      <line x1="8" y1="8" x2="8" y2="30" stroke="#E8662A" stroke-width="2.5" stroke-linecap="round" opacity="0.60"/>
-      <circle cx="8" cy="8" r="3" fill="#E8662A" opacity="0.50"/>
-    </svg>
-
-    <!-- Aksen oranye kecil — kanan bawah -->
-    <svg class="paket-deco paket-deco--accent-br" aria-hidden="true" focusable="false"
-      viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
-      <line x1="52" y1="52" x2="30" y2="52" stroke="#E8662A" stroke-width="2.5" stroke-linecap="round" opacity="0.60"/>
-      <line x1="52" y1="52" x2="52" y2="30" stroke="#E8662A" stroke-width="2.5" stroke-linecap="round" opacity="0.60"/>
-      <circle cx="52" cy="52" r="3" fill="#E8662A" opacity="0.50"/>
-    </svg>
-
-    <!-- Bentuk lengkung abstrak krem — dimensi background -->
-    <svg class="paket-deco paket-deco--blob" aria-hidden="true" focusable="false"
-      viewBox="0 0 500 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-      <path d="M0 150 Q120 80 250 120 Q380 160 500 100 L500 300 L0 300 Z" fill="#EDE0CF" opacity="0.35"/>
-    </svg>
-
-    <div class="container">
-
-      <div class="section-header section-header--center" data-animate>
-        <span class="section-badge" id="packages-badge">Paket Kami</span>
-        <h2 class="section-title" id="packages-title">Pilih Paket yang Tepat</h2>
-        <p class="section-subtitle" id="packages-subtitle">
+        <!-- Kolom Kanan (3 poin) -->
+        <div class="usp__col usp__col--right" id="usp-col-right">
           <!-- Diisi oleh script.js -->
-        </p>
+        </div>
       </div>
-
-      <!-- Grid paket — diisi oleh script.js -->
-      <div class="packages-grid" id="packages-grid">
-        <!-- Diisi oleh script.js -->
-      </div>
-
     </div>
-  </section><!-- /#paket -->
+  </section>
 
 
   <!-- =========================================================
-       SECTION 5 — AREA LAYANAN & EARLY ACCESS FORM
-       (Posisi: setelah #paket, sebelum #faq)
+       3. PILIHAN PAKET — Sticky Horizontal Scroll (6 Kartu: 01–06)
        ========================================================= -->
-  <section id="area-layanan" aria-label="Area Layanan dan Formulir Early Access">
+  <section id="paket" class="paket-section" aria-label="Pilihan Paket Langganan Dapur Sepekan">
+    <div class="paket-sticky-outer" id="paket-sticky-outer">
+      <div class="paket-sticky-frame" id="paket-sticky-frame">
 
-    <!-- Dekorasi topografi — aria-hidden, pointer-events:none, z-index:0 -->
-    <svg class="s5-deco s5-deco--topo" aria-hidden="true" focusable="false"
-      viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice"
-      xmlns="http://www.w3.org/2000/svg">
-      <path d="M0 400 Q200 350 400 390 Q600 430 800 370 Q1000 310 1200 360"
-            fill="none" stroke="#1B2A4A" stroke-width="1" opacity="0.07"/>
-      <path d="M0 450 Q300 400 500 440 Q700 480 900 420 Q1100 360 1200 410"
-            fill="none" stroke="#1B2A4A" stroke-width="1" opacity="0.05"/>
-      <path d="M0 300 Q150 260 350 295 Q550 330 750 275 Q950 220 1200 280"
-            fill="none" stroke="#1B2A4A" stroke-width="0.8" opacity="0.06"/>
-      <path d="M-50 500 Q200 420 450 480 Q700 540 950 460 Q1100 410 1250 490"
-            fill="none" stroke="#1B2A4A" stroke-width="1.2" opacity="0.04"/>
-      <circle cx="120"  cy="180" r="3"   fill="#E8662A" opacity="0.30"/>
-      <circle cx="380"  cy="120" r="2"   fill="#E8662A" opacity="0.25"/>
-      <circle cx="880"  cy="150" r="3"   fill="#E8662A" opacity="0.28"/>
-      <circle cx="1050" cy="220" r="2"   fill="#E8662A" opacity="0.22"/>
-      <circle cx="650"  cy="90"  r="2.5" fill="#E8662A" opacity="0.25"/>
-      <ellipse cx="150"  cy="460" rx="180" ry="70" fill="#C4A882" opacity="0.06"/>
-      <ellipse cx="1050" cy="140" rx="140" ry="60" fill="#C4A882" opacity="0.06"/>
+        <!-- Header compact di atas horizontal stage -->
+        <div class="paket-header container">
+          <div class="paket-header__text">
+            <p class="paket-header__eyebrow" id="paket-eyebrow">Pilihan Paket</p>
+            <h2 class="paket-header__title" id="paket-title">
+              Pilih Paket yang Tepat untuk Keluarga Kamu
+            </h2>
+          </div>
+          <div class="paket-header__counter" aria-live="polite">
+            <span class="paket-counter__current" id="paket-counter-current">01</span>
+            <span class="paket-counter__sep">/</span>
+            <span class="paket-counter__total">06</span>
+          </div>
+        </div>
+
+        <!-- Viewport & Horizontal Track -->
+        <div class="paket-viewport" id="paket-viewport">
+          <div class="paket-track" id="paket-track" role="list">
+            <!-- 6 kartu paket (01–06) dirender oleh script.js -->
+          </div>
+        </div>
+
+        <!-- Progress bar & indikator klik (01–06) -->
+        <div class="paket-controls container">
+          <div class="paket-progress">
+            <div class="paket-progress__track" aria-hidden="true">
+              <div class="paket-progress__fill" id="paket-progress-fill"></div>
+            </div>
+          </div>
+          <div class="paket-dots" id="paket-dots" role="tablist" aria-label="Navigasi kartu paket">
+            <!-- 6 tombol indikator dirender oleh script.js -->
+          </div>
+          <p class="paket-scroll-hint" aria-hidden="true">
+            <span class="paket-hint--desktop">Scroll ke bawah untuk melihat semua paket</span>
+            <span class="paket-hint--mobile">Geser ke samping untuk melihat paket lain</span>
+          </p>
+        </div>
+
+      </div><!-- /.paket-sticky-frame -->
+    </div><!-- /.paket-sticky-outer -->
+  </section>
+
+
+  <!-- =========================================================
+       4. PEMBATAS — Transisi Jelas dari Scroll Samping ke Cara Kerja
+       ========================================================= -->
+  <section id="pembatas" class="divider-section" aria-label="Langkah Berikutnya">
+    <div class="container divider__inner">
+      <span class="divider__eyebrow" id="divider-eyebrow">LANGKAH BERIKUTNYA</span>
+      <h2 class="divider__headline" id="divider-headline">Sudah Tahu Paket yang Pas?</h2>
+      <p class="divider__subtext" id="divider-subtext">
+        Scroll ke bawah untuk melihat alur pengiriman Dapur Sepekan.
+      </p>
+      <a href="#cara-kerja" class="divider__arrow" aria-label="Lanjut ke Cara Kerja">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="12" y1="5" x2="12" y2="19" />
+          <polyline points="19 12 12 19 5 12" />
+        </svg>
+      </a>
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       5. CARA KERJA — Sticky Scrollytelling 50:50 (4 Langkah)
+       ========================================================= -->
+  <section id="cara-kerja" class="ck-section" aria-label="Cara Kerja Dapur Sepekan">
+    <div class="ck-outer" id="ck-outer">
+      <div class="ck-sticky" id="ck-sticky">
+
+        <!-- Kolom Kiri (50%): Judul + Daftar 4 Langkah Vertikal -->
+        <div class="ck-left">
+          <div class="ck-left__inner">
+            <header class="ck-header">
+              <p class="ck-eyebrow" id="ck-eyebrow">Cara Kerja</p>
+              <h2 class="ck-title" id="ck-title">Semudah Ini Menikmati Makanan Rumahan</h2>
+            </header>
+
+            <div class="ck-steps" id="ck-steps" role="tablist" aria-label="Langkah Cara Kerja Dapur Sepekan">
+              <!-- 4 langkah vertikal dengan animasi ikon SVG diisi script.js -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan (50%): Foto Full-Height Crossfade + Zoom Halus -->
+        <div class="ck-right" aria-hidden="true">
+          <div class="ck-photo-stage" id="ck-photo-stage">
+            <!-- 4 gambar stacked diisi script.js -->
+          </div>
+          <div class="ck-photo-caption" id="ck-photo-caption">
+            <span class="ck-photo-caption__num" id="ck-caption-num">01</span>
+            <span class="ck-photo-caption__sep">/ 04</span>
+            <span class="ck-photo-caption__title" id="ck-caption-title">Pilih Paket</span>
+          </div>
+        </div>
+
+      </div><!-- /.ck-sticky -->
+    </div><!-- /.ck-outer -->
+  </section>
+
+
+  <!-- =========================================================
+       6. AREA LAYANAN & EARLY ACCESS FORM (2 Kolom)
+       ========================================================= -->
+  <section id="area-layanan" class="s5-section" aria-label="Area Layanan dan Formulir Early Access">
+
+    <!-- Aksen topografi halus di belakang konten -->
+    <svg
+      class="s5-deco s5-deco--topo"
+      aria-hidden="true"
+      focusable="false"
+      viewBox="0 0 1200 500"
+      preserveAspectRatio="xMidYMid slice"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path d="M0 390 Q240 340 460 385 T940 365 T1200 355" fill="none" stroke="#0B2D6B" stroke-width="1" opacity="0.06" />
+      <path d="M0 445 Q300 400 540 440 T1020 415 T1200 410" fill="none" stroke="#0B2D6B" stroke-width="1" opacity="0.045" />
+      <path d="M0 285 Q180 250 380 285 T820 265 T1200 275" fill="none" stroke="#0B2D6B" stroke-width="0.8" opacity="0.05" />
+      <circle cx="140" cy="150" r="3" fill="#FF7A00" opacity="0.28" />
+      <circle cx="1060" cy="120" r="3" fill="#FF7A00" opacity="0.24" />
+      <circle cx="620" cy="85" r="2.5" fill="#FF7A00" opacity="0.22" />
     </svg>
 
     <div class="container s5-container">
       <div class="s5-grid">
 
-        <!-- ── Kolom kiri: Peta ── -->
-        <div class="s5-map-col">
+        <!-- Kolom Kiri: Area Layanan + Google Maps Embed -->
+        <div class="s5-map-col" data-animate>
+          <p class="s5-eyebrow">Jangkauan Pengiriman</p>
           <h2 class="s5-map-title">Area Layanan Kami</h2>
           <p class="s5-map-desc">
             Dapur Sepekan berencana hadir di wilayah
@@ -345,13 +342,25 @@
             Gunakan peta di bawah untuk menjelajahi area tersebut.
             Cakupan pengiriman resmi akan diumumkan saat launching.
           </p>
+
+          <div class="s5-area-chips" aria-label="Area target layanan">
+            <span class="s5-chip">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              Tangerang Selatan
+            </span>
+            <span class="s5-chip">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              Gading Serpong
+            </span>
+          </div>
+
           <div class="s5-map-wrap">
-            <!--
-              Google Maps Embed — tidak membutuhkan API key untuk tampilan dasar.
-              Untuk menambah marker atau mengubah lokasi fokus, ubah parameter
-              q= dan pb= pada URL di bawah.
-              Dokumentasi: https://developers.google.com/maps/documentation/embed/get-started
-            -->
             <iframe
               class="s5-map-iframe"
               title="Peta Area Layanan Dapur Sepekan — Tangerang Selatan dan Gading Serpong"
@@ -361,12 +370,11 @@
               src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d63392!2d106.665!3d-6.290!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sid!2sid!4v1700000000000"
             ></iframe>
           </div>
-        </div><!-- /.s5-map-col -->
+        </div>
 
-        <!-- ── Kolom kanan: Form ── -->
-        <div class="s5-form-col">
+        <!-- Kolom Kanan: Kartu Form Daftar Early Access -->
+        <div class="s5-form-col" data-animate style="--animate-delay: 120ms;">
           <div class="s5-form-card">
-
             <span class="s5-badge">COMING SOON!</span>
 
             <h2 class="s5-form-title">
@@ -374,17 +382,13 @@
               pilihan menu, dan penawaran spesial dari kami!
             </h2>
 
-            <!-- Pesan sukses — muncul HANYA setelah konfirmasi nyata dari server -->
-            <div class="s5-success-msg" id="s5-success-msg"
-                 role="status" aria-live="polite"></div>
+            <!-- Pesan sukses (muncul hanya setelah konfirmasi nyata server) -->
+            <div class="s5-success-msg" id="s5-success-msg" role="status" aria-live="polite"></div>
 
             <!-- Pesan error submit -->
-            <div class="s5-submit-error" id="s5-submit-error"
-                 role="alert" aria-live="polite"></div>
+            <div class="s5-submit-error" id="s5-submit-error" role="alert" aria-live="polite"></div>
 
-            <form id="s5-early-access-form" novalidate
-                  aria-label="Formulir Early Access">
-
+            <form id="s5-early-access-form" novalidate aria-label="Formulir Early Access">
               <div class="s5-field">
                 <label class="s5-label" for="s5-input-name">Nama</label>
                 <input
@@ -401,9 +405,7 @@
               </div>
 
               <div class="s5-field">
-                <label class="s5-label" for="s5-input-instagram">
-                  Username Instagram
-                </label>
+                <label class="s5-label" for="s5-input-instagram">Username Instagram</label>
                 <input
                   type="text"
                   id="s5-input-instagram"
@@ -421,13 +423,15 @@
               <button type="submit" class="s5-submit-btn" id="s5-submit-btn">
                 Daftar Early Access
               </button>
-
             </form>
 
             <p class="s5-privacy">
               Dengan mendaftar, kamu menyetujui
-              <button type="button" class="s5-privacy-link"
-                      onclick="openModal('privacy-modal')">
+              <button
+                type="button"
+                class="s5-privacy-link"
+                onclick="openModal('privacy-modal')"
+              >
                 Kebijakan Privasi
               </button>
               kami.
@@ -436,88 +440,114 @@
             <p class="s5-tagline">
               <em>Something delicious is coming to your family table!</em>
             </p>
+          </div>
+        </div>
 
-          </div><!-- /.s5-form-card -->
-        </div><!-- /.s5-form-col -->
-
-      </div><!-- /.s5-grid -->
-    </div><!-- /.container -->
-
-  </section><!-- /#area-layanan -->
+      </div>
+    </div>
+  </section>
 
 
   <!-- =========================================================
-       FAQ
+       7. FAQ — 2 Kolom (Kiri Accordion Asli, Kanan Foto Sticky)
        ========================================================= -->
-  <section id="faq" aria-label="Pertanyaan yang Sering Ditanyakan">
+  <section id="faq" class="faq-section" aria-label="Pertanyaan yang Sering Ditanyakan">
     <div class="container">
+      <div class="faq-layout">
 
-      <div class="section-header section-header--center" data-animate>
-        <span class="section-badge" id="faq-badge">FAQ</span>
-        <h2 class="section-title" id="faq-title">Pertanyaan yang Sering Ditanyakan</h2>
-        <p class="section-subtitle" id="faq-subtitle">
-          <!-- Diisi oleh script.js -->
+        <!-- Kolom Kiri: Header + Accordion Q&A Asli Dapur Sepekan -->
+        <div class="faq-left">
+          <header class="faq-header" data-animate>
+            <p class="faq-eyebrow" id="faq-eyebrow">FAQ</p>
+            <h2 class="faq-title" id="faq-title">Pertanyaan yang Sering Ditanyakan</h2>
+            <p class="faq-subtitle" id="faq-subtitle">
+              Punya pertanyaan lain? Hubungi kami melalui Instagram @dapursepekan.
+            </p>
+          </header>
+
+          <div class="faq-list" id="faq-list" role="list">
+            <!-- 6 Q&A asli Dapur Sepekan dirender oleh script.js -->
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Foto Hidangan Dapur Sepekan Berbingkai + Sticky -->
+        <div class="faq-right" data-animate style="--animate-delay: 120ms;">
+          <figure class="faq-photo-frame">
+            <img
+              id="faq-photo-img"
+              class="faq-photo-img"
+              src="assets/faq-hidangan.jpg"
+              alt="Aneka hidangan rumahan Dapur Sepekan tersaji hangat di meja makan keluarga"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       8. FOOTER BARU — Dark Navy, Logo Horizontal Besar, 3 Kolom
+       ========================================================= -->
+  <footer class="site-footer" role="contentinfo" aria-label="Footer Dapur Sepekan">
+    <div class="container footer__container">
+
+      <!-- Bagian Atas: Logo Horizontal Besar -->
+      <div class="footer__hero-logo">
+        <a href="#beranda" aria-label="Kembali ke atas — Dapur Sepekan">
+          <img
+            id="footer-wordmark"
+            src="assets/footer-logo.png"
+            alt="Dapur Sepekan"
+            class="footer__wordmark-img"
+            decoding="sync"
+          />
+        </a>
+      </div>
+
+      <!-- Area Tengah 3 Kolom dengan Garis Pemisah Atas & Bawah -->
+      <div class="footer__middle">
+
+        <!-- Kolom Kiri: Deskripsi Brand -->
+        <div class="footer__col footer__col--desc">
+          <p class="footer__desc" id="footer-desc">
+            Solusi makanan rumahan mingguan untuk keluarga urban yang sibuk. Praktis, higienis, dan bergizi.
+          </p>
+        </div>
+
+        <!-- Kolom Tengah: SOCIAL -->
+        <div class="footer__col footer__col--social">
+          <h3 class="footer__heading" id="footer-social-title">SOCIAL</h3>
+          <ul class="footer__links" id="footer-social-list" role="list">
+            <!-- Diisi oleh script.js -->
+          </ul>
+        </div>
+
+        <!-- Kolom Kanan: KONTAK -->
+        <div class="footer__col footer__col--contact">
+          <h3 class="footer__heading" id="footer-contact-title">KONTAK</h3>
+          <ul class="footer__links" id="footer-contact-list" role="list">
+            <!-- Diisi oleh script.js -->
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bagian Bawah Rata Tengah: Copyright -->
+      <div class="footer__bottom">
+        <p class="footer__copyright" id="footer-copyright">
+          © 2026 Dapur Sepekan. Semua hak cipta dilindungi.
         </p>
       </div>
 
-      <!-- Daftar FAQ — diisi oleh script.js -->
-      <div class="faq-list" id="faq-list" role="list">
-        <!-- Diisi oleh script.js -->
-      </div>
-
     </div>
-  </section><!-- /#faq -->
-
-
-  <!-- =========================================================
-       FOOTER
-       ========================================================= -->
-  <footer role="contentinfo" aria-label="Footer Dapur Sepekan">
-    <div class="container">
-      <div class="footer__grid">
-
-        <!-- Kolom 1: Brand -->
-        <div class="footer__brand">
-          <div id="footer-logo">
-            <!-- Logo diisi oleh script.js -->
-          </div>
-          <p class="footer__brand-name" id="footer-brand-name"></p>
-          <p class="footer__brand-tagline" id="footer-brand-tagline"></p>
-          <p class="footer__brand-desc" id="footer-desc"></p>
-        </div>
-
-        <!-- Kolom 2: Navigasi -->
-        <div class="footer__col">
-          <h3 class="footer__col-title" id="footer-nav-title">Navigasi</h3>
-          <ul class="footer__nav" id="footer-nav">
-            <!-- Diisi oleh script.js -->
-          </ul>
-        </div>
-
-        <!-- Kolom 3: Kontak -->
-        <div class="footer__col">
-          <h3 class="footer__col-title" id="footer-contact-title">Hubungi Kami</h3>
-          <ul class="footer__contact" id="footer-contact">
-            <!-- Diisi oleh script.js -->
-          </ul>
-        </div>
-
-      </div><!-- /.footer__grid -->
-
-      <!-- Bottom bar -->
-      <div class="footer__bottom">
-        <p class="footer__copyright" id="footer-copyright"></p>
-        <button class="footer__privacy-btn" id="footer-privacy-btn" type="button">
-          Kebijakan Privasi
-        </button>
-      </div>
-
-    </div><!-- /.container -->
   </footer>
 
 
   <!-- =========================================================
-       MODAL — Thank You (muncul setelah form berhasil dikirim)
+       MODAL — Thank You
        ========================================================= -->
   <div
     class="modal-overlay modal-thankyou"
@@ -528,19 +558,18 @@
   >
     <div class="modal-box">
       <button
+        type="button"
         class="modal-close"
         onclick="closeModal('thankyou-modal')"
         aria-label="Tutup popup"
       >✕</button>
-      <div id="modal-body-thankyou">
-        <!-- Diisi oleh script.js -->
-      </div>
+      <div id="modal-body-thankyou"></div>
     </div>
   </div>
 
 
   <!-- =========================================================
-       MODAL — Privacy Policy
+       MODAL — Kebijakan Privasi
        ========================================================= -->
   <div
     class="modal-overlay modal-privacy"
@@ -551,22 +580,18 @@
   >
     <div class="modal-box">
       <button
+        type="button"
         class="modal-close"
         onclick="closeModal('privacy-modal')"
         aria-label="Tutup popup"
       >✕</button>
-      <div id="modal-body-privacy">
-        <!-- Diisi oleh script.js -->
-      </div>
+      <div id="modal-body-privacy"></div>
     </div>
   </div>
 
 
-  <!-- =========================================================
-       SCRIPTS — Urutan penting: content.js harus dimuat lebih dulu
-       ========================================================= -->
+  <!-- Scripts: content.js harus dimuat sebelum script.js -->
   <script src="content.js"></script>
   <script src="script.js"></script>
-
 </body>
 </html>
