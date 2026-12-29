@@ -395,9 +395,35 @@ function renderPackages() {
 
 function renderDivider() {
   const { divider } = CONTENT;
-  setText("divider-eyebrow", divider.eyebrow);
-  setText("divider-headline", divider.headline);
-  setText("divider-subtext", divider.subtext);
+  const srTitle = document.getElementById("divider-sr-title");
+  if (srTitle) {
+    srTitle.textContent = `${divider.eyebrow} — ${divider.headline} ${divider.subtext}`;
+  }
+
+  const track = document.getElementById("divider-marquee-track");
+  if (!track) return;
+
+  const arrowSVG = `
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="12" y1="5" x2="12" y2="19" />
+      <polyline points="19 12 12 19 5 12" />
+    </svg>`;
+
+  const unitHTML = `
+    <span class="divider-marquee__item">
+      <span class="divider-marquee__eyebrow">${divider.eyebrow}</span>
+      <span class="divider-marquee__headline">${divider.headline}</span>
+      <span class="divider-marquee__dot" aria-hidden="true"></span>
+      <span class="divider-marquee__subtext">${divider.subtext}</span>
+      <span class="divider-marquee__sep" aria-hidden="true">${arrowSVG}</span>
+    </span>`;
+
+  // 3 pengulangan per grup × 2 grup identik → mulus tanpa jeda hingga layar ultrawide 4K
+  const groupHTML = unitHTML.repeat(3);
+  track.innerHTML = `
+    <div class="divider-marquee__group">${groupHTML}</div>
+    <div class="divider-marquee__group" aria-hidden="true">${groupHTML}</div>
+  `;
 }
 
 function renderHowItWorks() {

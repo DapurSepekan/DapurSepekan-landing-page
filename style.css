@@ -1130,71 +1130,96 @@ section[id] {
 
 
 /* ============================================================
-   4. PEMBATAS — Transisi Non-Sticky Pilihan Paket → Cara Kerja (Tipis & Pas)
+   4. PEMBATAS — Strip Tipis Marquee Berjalan ke Kiri Non-Stop
    ============================================================ */
 .divider-section {
   background-color: var(--color-cream);
-  padding: clamp(44px, 6vh, 66px) 0;
-  border-top: 1px solid rgba(11, 45, 107, 0.08);
-  border-bottom: 1px solid rgba(11, 45, 107, 0.08);
+  padding: 20px 0;
+  border-top: 1px solid rgba(11, 45, 107, 0.10);
+  border-bottom: 1px solid rgba(11, 45, 107, 0.10);
 }
 
-.divider__inner {
+.divider-marquee {
+  width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+
+.divider-marquee__track {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  text-align: center;
-  gap: 0.5rem;
-  max-width: 680px;
+  width: max-content;
+  will-change: transform;
+  animation: dividerMarquee 32s linear infinite;
 }
 
-.divider__eyebrow {
-  font-size: 0.74rem;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+.divider-marquee__group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.divider-marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding-right: 2.25rem;
+  white-space: nowrap;
+}
+
+.divider-marquee__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.78rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-orange-pale);
+  border: 1px solid rgba(255, 122, 0, 0.25);
   color: var(--color-orange);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
-.divider__headline {
-  font-size: clamp(1.55rem, 2.7vw, 2.2rem);
+.divider-marquee__headline {
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
   font-weight: 800;
   color: var(--color-navy);
-  line-height: 1.2;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.015em;
 }
 
-.divider__subtext {
-  font-size: clamp(0.94rem, 1.15vw, 1.04rem);
-  color: var(--color-ink-body);
-  line-height: 1.55;
-}
-
-.divider__arrow {
-  margin-top: 0.45rem;
-  width: 40px;
-  height: 40px;
+.divider-marquee__dot {
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
-  border: 1.5px solid rgba(11, 45, 107, 0.22);
+  background: rgba(11, 45, 107, 0.28);
+  flex-shrink: 0;
+}
+
+.divider-marquee__subtext {
+  font-size: clamp(0.88rem, 1.05vw, 0.98rem);
+  font-weight: 500;
+  color: var(--color-ink-body);
+}
+
+.divider-marquee__sep {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-navy);
+  width: 26px;
+  height: 26px;
+  margin-left: 0.5rem;
+  border-radius: 50%;
   background: var(--color-white);
-  box-shadow: var(--shadow-sm);
-  transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
-  animation: dividerBounce 2.2s ease-in-out infinite;
+  border: 1px solid rgba(11, 45, 107, 0.15);
+  color: var(--color-orange);
+  flex-shrink: 0;
 }
 
-.divider__arrow:hover {
-  border-color: var(--color-orange);
-  color: var(--color-white);
-  background: var(--color-orange);
-}
-
-@keyframes dividerBounce {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(7px); }
+@keyframes dividerMarquee {
+  0%   { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
 }
 
 
@@ -2500,7 +2525,16 @@ select.s5-select {
 
   /* Pembatas Mobile */
   .divider-section {
-    padding: 36px 0;
+    padding: 15px 0;
+  }
+
+  .divider-marquee__track {
+    animation-duration: 24s;
+  }
+
+  .divider-marquee__item {
+    gap: 0.65rem;
+    padding-right: 1.6rem;
   }
 
   /* Cara Kerja Mobile — matikan sticky, jadi kartu vertikal (gambar atas, teks bawah) */

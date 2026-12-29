@@ -271,21 +271,16 @@
 
 
   <!-- =========================================================
-       4. PEMBATAS — Transisi Jelas dari Scroll Samping ke Cara Kerja
+       4. PEMBATAS — Strip Marquee Tipis Berjalan ke Kiri Non-Stop
        ========================================================= -->
   <section id="pembatas" class="divider-section" aria-label="Langkah Berikutnya">
-    <div class="container divider__inner">
-      <span class="divider__eyebrow" id="divider-eyebrow">LANGKAH BERIKUTNYA</span>
-      <h2 class="divider__headline" id="divider-headline">Sudah Tahu Paket yang Pas?</h2>
-      <p class="divider__subtext" id="divider-subtext">
-        Scroll ke bawah untuk melihat alur pengiriman Dapur Sepekan.
-      </p>
-      <a href="#cara-kerja" class="divider__arrow" aria-label="Lanjut ke Cara Kerja">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="12" y1="5" x2="12" y2="19" />
-          <polyline points="19 12 12 19 5 12" />
-        </svg>
-      </a>
+    <h2 class="sr-only" id="divider-sr-title">
+      Langkah Berikutnya — Sudah Tahu Paket yang Pas? Scroll ke bawah untuk melihat alur pengiriman Dapur Sepekan.
+    </h2>
+    <div class="divider-marquee">
+      <div class="divider-marquee__track" id="divider-marquee-track">
+        <!-- Diisi oleh script.js dari content.js (2 grup identik untuk looping mulus non-stop) -->
+      </div>
     </div>
   </section>
 
