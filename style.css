@@ -91,7 +91,8 @@ section[id] {
   scroll-margin-top: 84px;
 }
 
-#beranda {
+#beranda,
+#area-layanan {
   scroll-margin-top: 0;
 }
 
@@ -1507,7 +1508,10 @@ section[id] {
    ============================================================ */
 .s5-section {
   position: relative;
-  padding: clamp(4.75rem, 8.5vw, 6.75rem) 0;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: clamp(5.5rem, 8.5vh, 7rem) 0 clamp(3.5rem, 6vh, 5rem);
   background-color: #16181F;
   background-image: url('assets/area-layanan-bg.jpg');
   background-size: cover;
@@ -2553,8 +2557,14 @@ section[id] {
   }
 
   /* Area Layanan Mobile */
+  #area-layanan {
+    scroll-margin-top: 72px;
+  }
+
   .s5-section {
-    padding: 3.5rem 0;
+    min-height: auto;
+    display: block;
+    padding: 4rem 0 3.5rem;
   }
 
   .s5-grid {
