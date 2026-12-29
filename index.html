@@ -308,60 +308,52 @@
 
 
   <!-- =========================================================
-       6. AREA LAYANAN & EARLY ACCESS FORM (2 Kolom)
+       6. AREA LAYANAN & EARLY ACCESS FORM (2 Kartu Dark Glassmorphism)
        ========================================================= -->
   <section id="area-layanan" class="s5-section" aria-label="Area Layanan dan Formulir Early Access">
-
-    <!-- Aksen topografi halus di belakang konten -->
-    <svg
-      class="s5-deco s5-deco--topo"
-      aria-hidden="true"
-      focusable="false"
-      viewBox="0 0 1200 500"
-      preserveAspectRatio="xMidYMid slice"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <path d="M0 390 Q240 340 460 385 T940 365 T1200 355" fill="none" stroke="#0B2D6B" stroke-width="1" opacity="0.06" />
-      <path d="M0 445 Q300 400 540 440 T1020 415 T1200 410" fill="none" stroke="#0B2D6B" stroke-width="1" opacity="0.045" />
-      <path d="M0 285 Q180 250 380 285 T820 265 T1200 275" fill="none" stroke="#0B2D6B" stroke-width="0.8" opacity="0.05" />
-      <circle cx="140" cy="150" r="3" fill="#FF7A00" opacity="0.28" />
-      <circle cx="1060" cy="120" r="3" fill="#FF7A00" opacity="0.24" />
-      <circle cx="620" cy="85" r="2.5" fill="#FF7A00" opacity="0.22" />
-    </svg>
+    <div class="s5-bg-scrim" aria-hidden="true"></div>
 
     <div class="container s5-container">
       <div class="s5-grid">
 
-        <!-- Kolom Kiri: Area Layanan + Google Maps Embed -->
-        <div class="s5-map-col" data-animate>
-          <p class="s5-eyebrow">Jangkauan Pengiriman</p>
+        <!-- Kartu Kiri: Area Layanan + Tab Lokasi + Google Maps Embed -->
+        <div class="s5-glass-card s5-map-col" data-animate>
+          <p class="s5-eyebrow">JANGKAUAN PENGIRIMAN</p>
           <h2 class="s5-map-title">Area Layanan Kami</h2>
           <p class="s5-map-desc">
-            Dapur Sepekan berencana hadir di wilayah
-            <strong>Tangerang Selatan</strong> dan <strong>Gading Serpong</strong>.
-            Gunakan peta di bawah untuk menjelajahi area tersebut.
-            Cakupan pengiriman resmi akan diumumkan saat launching.
+            Dapur Sepekan berencana hadir di wilayah Tangerang Selatan dan Gading Serpong.
           </p>
 
-          <div class="s5-area-chips" aria-label="Area target layanan">
-            <span class="s5-chip">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                <circle cx="12" cy="10" r="3" />
+          <div class="s5-area-chips" role="tablist" aria-label="Pilih fokus area layanan pada peta">
+            <button
+              type="button"
+              class="s5-chip is-active"
+              role="tab"
+              aria-selected="true"
+              data-area="tangsel"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" />
               </svg>
-              Tangerang Selatan
-            </span>
-            <span class="s5-chip">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                <circle cx="12" cy="10" r="3" />
+              <span>Tangerang Selatan</span>
+            </button>
+            <button
+              type="button"
+              class="s5-chip"
+              role="tab"
+              aria-selected="false"
+              data-area="gading-serpong"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" />
               </svg>
-              Gading Serpong
-            </span>
+              <span>Gading Serpong</span>
+            </button>
           </div>
 
           <div class="s5-map-wrap">
             <iframe
+              id="s5-map-iframe"
               class="s5-map-iframe"
               title="Peta Area Layanan Dapur Sepekan — Tangerang Selatan dan Gading Serpong"
               loading="lazy"
@@ -372,75 +364,70 @@
           </div>
         </div>
 
-        <!-- Kolom Kanan: Kartu Form Daftar Early Access -->
-        <div class="s5-form-col" data-animate style="--animate-delay: 120ms;">
-          <div class="s5-form-card">
-            <span class="s5-badge">COMING SOON!</span>
+        <!-- Kartu Kanan: Form Daftar Early Access -->
+        <div class="s5-glass-card s5-form-card" data-animate style="--animate-delay: 120ms;">
+          <span class="s5-badge">COMING SOON!</span>
 
-            <h2 class="s5-form-title">
-              Jadilah yang pertama mengetahui kabar launching Dapur Sepekan,
-              pilihan menu, dan penawaran spesial dari kami!
-            </h2>
+          <h2 class="s5-form-heading">Daftar Early Access</h2>
+          <p class="s5-form-title">
+            Jadilah yang pertama mengetahui kabar launching Dapur Sepekan,
+            pilihan menu, dan penawaran spesial dari kami!
+          </p>
 
-            <!-- Pesan sukses (muncul hanya setelah konfirmasi nyata server) -->
-            <div class="s5-success-msg" id="s5-success-msg" role="status" aria-live="polite"></div>
+          <!-- Pesan sukses (muncul hanya setelah konfirmasi nyata server) -->
+          <div class="s5-success-msg" id="s5-success-msg" role="status" aria-live="polite"></div>
 
-            <!-- Pesan error submit -->
-            <div class="s5-submit-error" id="s5-submit-error" role="alert" aria-live="polite"></div>
+          <!-- Pesan error submit -->
+          <div class="s5-submit-error" id="s5-submit-error" role="alert" aria-live="polite"></div>
 
-            <form id="s5-early-access-form" novalidate aria-label="Formulir Early Access">
-              <div class="s5-field">
-                <label class="s5-label" for="s5-input-name">Nama</label>
-                <input
-                  type="text"
-                  id="s5-input-name"
-                  name="nama"
-                  class="s5-input"
-                  placeholder="Nama lengkap kamu"
-                  autocomplete="name"
-                  aria-required="true"
-                  aria-describedby="s5-error-name"
-                />
-                <span class="s5-field-error" id="s5-error-name" role="alert"></span>
-              </div>
+          <form id="s5-early-access-form" novalidate aria-label="Formulir Early Access">
+            <div class="s5-field">
+              <label class="s5-label" for="s5-input-name">Nama</label>
+              <input
+                type="text"
+                id="s5-input-name"
+                name="nama"
+                class="s5-input"
+                placeholder="Nama lengkap kamu"
+                autocomplete="name"
+                aria-required="true"
+                aria-describedby="s5-error-name"
+              />
+              <span class="s5-field-error" id="s5-error-name" role="alert"></span>
+            </div>
 
-              <div class="s5-field">
-                <label class="s5-label" for="s5-input-instagram">Username Instagram</label>
-                <input
-                  type="text"
-                  id="s5-input-instagram"
-                  name="username"
-                  class="s5-input"
-                  placeholder="@username_instagram"
-                  autocomplete="off"
-                  aria-required="true"
-                  aria-describedby="s5-error-ig"
-                  inputmode="text"
-                />
-                <span class="s5-field-error" id="s5-error-ig" role="alert"></span>
-              </div>
+            <div class="s5-field">
+              <label class="s5-label" for="s5-input-instagram">Username Instagram</label>
+              <input
+                type="text"
+                id="s5-input-instagram"
+                name="username"
+                class="s5-input"
+                placeholder="@username_instagram"
+                autocomplete="off"
+                aria-required="true"
+                aria-describedby="s5-error-ig"
+                inputmode="text"
+              />
+              <span class="s5-field-error" id="s5-error-ig" role="alert"></span>
+            </div>
 
-              <button type="submit" class="s5-submit-btn" id="s5-submit-btn">
-                Daftar Early Access
-              </button>
-            </form>
+            <button type="submit" class="s5-submit-btn" id="s5-submit-btn">
+              Daftar Early Access
+            </button>
+          </form>
 
-            <p class="s5-privacy">
-              Dengan mendaftar, kamu menyetujui
-              <button
-                type="button"
-                class="s5-privacy-link"
-                onclick="openModal('privacy-modal')"
-              >
-                Kebijakan Privasi
-              </button>
-              kami.
-            </p>
-
-            <p class="s5-tagline">
-              <em>Something delicious is coming to your family table!</em>
-            </p>
-          </div>
+          <p class="s5-privacy">
+            Dengan mendaftar, kamu menyetujui
+            <button
+              type="button"
+              class="s5-privacy-link"
+              onclick="openModal('privacy-modal')"
+            >
+              Kebijakan Privasi
+            </button>
+            kami.
+          </p>
         </div>
 
       </div>

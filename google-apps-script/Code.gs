@@ -26,12 +26,17 @@
  */
 
 // ── KONFIGURASI ── Ganti nilai ini sebelum deploy ──────────────────────────
-var SPREADSHEET_ID = "GANTI_DENGAN_ID_SPREADSHEET_KAMU";
+var SPREADSHEET_ID = "1x98WTyzQrmykNWUqcLqphQTpn4DSp9-J6hZZHhhCEVA";
 // Cara mendapatkan ID: lihat URL Google Sheets kamu:
 // https://docs.google.com/spreadsheets/d/[INI_ADALAH_ID]/edit
 // Salin bagian antara /d/ dan /edit
 
 var SHEET_NAME = "Leads";
+
+// Email tujuan notifikasi saat ada pendaftar baru.
+// Bisa diisi lebih dari satu email, pisahkan dengan koma:
+// Contoh: "dsepekan@gmail.com, haitsam@gmail.com"
+var NOTIFY_EMAILS = "dsepekan@gmail.com";
 // ───────────────────────────────────────────────────────────────────────────
 
 /**
@@ -136,7 +141,17 @@ function doGet(e) {
     }
 
     // ← Ini satu-satunya titik yang dianggap "data berhasil tersimpan"
-    sheet.appendRow([new Date(), nama, username, sumber, "New"]);
+    var now = new Date();
+    sheet.appendRow([now, nama, username, sumber, "New"]);
+
+    // Kirim notifikasi email otomatis ke tim (dibungkus try/catch agar
+    // tidak menggagalkan penyimpanan ke Sheet jika kuota email habis)
+    try {
+      var totalLeads = Math.max(1, sheet.getLastRow() - 1);
+      sendLeadNotificationEmail(now, nama, username, sumber, totalLeads, ss.getUrl());
+    } catch (mailErr) {
+      Logger.log("Email notification warning: " + mailErr.toString());
+    }
 
     // Hanya setelah appendRow selesai tanpa exception, kirim sukses
     return respond({
@@ -195,4 +210,68 @@ function setupSheet() {
   sheet.setColumnWidth(5, 120);
 
   Logger.log("Sheet '" + SHEET_NAME + "' berhasil dibuat dengan 5 kolom.");
+}
+
+/**
+ * sendLeadNotificationEmail — Kirim email notifikasi otomatis setiap ada
+ * pendaftar Early Access baru via MailApp bawaan Google Apps Script.
+ */
+function sendLeadNotificationEmail(timestamp, nama, username, sumber, totalLeads, sheetUrl) {
+  if (!NOTIFY_EMAILS || NOTIFY_EMAILS.trim() === "") return;
+
+  var formattedTime = Utilities.formatDate(
+    timestamp,
+    "Asia/Jakarta",
+    "dd MMM yyyy, HH:mm 'WIB'"
+  );
+  var igClean = username.replace(/^@+/, "");
+  var igLink  = "https://instagram.com/" + encodeURIComponent(igClean);
+
+  var subject = "[Dapur Sepekan] Pendaftar Early Access Baru #" + totalLeads + " — " + nama;
+
+  var plainBody =
+    "Halo Tim Dapur Sepekan,\n\n" +
+    "Ada pendaftar Early Access baru dari website!\n\n" +
+    "Nama               : " + nama + "\n" +
+    "Username Instagram : " + username + " (" + igLink + ")\n" +
+    "Waktu Daftar       : " + formattedTime + "\n" +
+    "Sumber             : " + sumber + "\n" +
+    "Total Pendaftar    : " + totalLeads + "\n\n" +
+    "Lihat semua data di Google Sheets:\n" + sheetUrl + "\n";
+
+  var htmlBody =
+    "<div style='font-family:Segoe UI,Arial,sans-serif;max-width:540px;margin:0 auto;color:#0B2D6B;'>" +
+      "<div style='background:#0B2D6B;color:#ffffff;padding:20px 24px;border-radius:12px 12px 0 0;'>" +
+        "<p style='margin:0;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#FF7A00;font-weight:700;'>Early Access Notification</p>" +
+        "<h2 style='margin:6px 0 0;font-size:20px;'>Pendaftar Baru #" + totalLeads + "</h2>" +
+      "</div>" +
+      "<div style='background:#F6F4EF;padding:24px;border:1px solid #e5e2dc;border-top:none;border-radius:0 0 12px 12px;'>" +
+        "<table style='width:100%;border-collapse:collapse;font-size:14px;'>" +
+          "<tr><td style='padding:8px 0;color:#6B7280;width:155px;'>Nama</td><td style='padding:8px 0;font-weight:700;color:#0B2D6B;'>" + escapeHtml_(nama) + "</td></tr>" +
+          "<tr><td style='padding:8px 0;color:#6B7280;'>Instagram</td><td style='padding:8px 0;font-weight:700;'><a href='" + igLink + "' style='color:#FF7A00;text-decoration:none;'>" + escapeHtml_(username) + "</a></td></tr>" +
+          "<tr><td style='padding:8px 0;color:#6B7280;'>Waktu Daftar</td><td style='padding:8px 0;color:#1F2937;'>" + formattedTime + "</td></tr>" +
+          "<tr><td style='padding:8px 0;color:#6B7280;'>Sumber</td><td style='padding:8px 0;color:#1F2937;'>" + escapeHtml_(sumber) + "</td></tr>" +
+          "<tr><td style='padding:8px 0;color:#6B7280;'>Total Leads</td><td style='padding:8px 0;font-weight:700;color:#0B2D6B;'>" + totalLeads + " pendaftar</td></tr>" +
+        "</table>" +
+        "<div style='margin-top:20px;'>" +
+          "<a href='" + sheetUrl + "' style='display:inline-block;background:#FF7A00;color:#ffffff;padding:10px 20px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;'>Buka Google Sheets Leads</a>" +
+        "</div>" +
+      "</div>" +
+    "</div>";
+
+  MailApp.sendEmail({
+    to: NOTIFY_EMAILS,
+    subject: subject,
+    body: plainBody,
+    htmlBody: htmlBody,
+    name: "Dapur Sepekan Website"
+  });
+}
+
+function escapeHtml_(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }

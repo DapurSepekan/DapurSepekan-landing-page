@@ -12,7 +12,7 @@
  */
 
 const SECTION5_APPS_SCRIPT_URL =
-  "https://script.google.com/macros/s/AKfycby84Bf0BX39PBcf-OEIpavHpR6DgCn8VY-HnSA2jaYx9grUlcrNODvB-MOEDpoO_-_3/exec";
+  "https://script.google.com/macros/s/AKfycbytMtsfRXQfd2I2A-SwoAdWTTmV8ctjHg2or33w5uarYwFrG67ps7utWTvi9ViUWx1w/exec";
 
 const MOBILE_BREAKPOINT = 768;
 
@@ -190,6 +190,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initPackagesStickyScroll();
   initHowItWorksStickyScroll();
   initFAQAccordion();
+  initAreaTabs();
   initSection5Form();
   initScrollAnimation();
 });
@@ -553,6 +554,7 @@ function initNavbarBehavior() {
   const mobileMenu = document.getElementById("navbar-mobile-menu");
   const darkSections = [
     document.getElementById("paket"),
+    document.getElementById("area-layanan"),
     document.querySelector(".site-footer"),
   ].filter(Boolean);
 
@@ -966,6 +968,37 @@ function closeModal(id) {
 
 
 // ============================================================
+//  AREA LAYANAN — Tab Lokasi Interaktif (Tangerang Selatan & Gading Serpong)
+// ============================================================
+function initAreaTabs() {
+  const tabs = Array.from(document.querySelectorAll(".s5-chip[data-area]"));
+  const mapIframe = document.getElementById("s5-map-iframe");
+  if (!tabs.length) return;
+
+  const AREA_MAP_URLS = {
+    tangsel:
+      "https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d63392!2d106.665!3d-6.290!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sid!2sid!4v1700000000000",
+    "gading-serpong":
+      "https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d31698!2d106.628!3d-6.241!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sid!2sid!4v1700000000001",
+  };
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const key = tab.dataset.area;
+      tabs.forEach((btn) => {
+        const active = btn === tab;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-selected", String(active));
+      });
+      if (mapIframe && AREA_MAP_URLS[key] && mapIframe.src !== AREA_MAP_URLS[key]) {
+        mapIframe.src = AREA_MAP_URLS[key];
+      }
+    });
+  });
+}
+
+
+// ============================================================
 //  EARLY ACCESS FORM (JSON-P Submit — Existing Logic Preserved)
 // ============================================================
 function initSection5Form() {
@@ -1035,6 +1068,20 @@ async function handleS5FormSubmit(ev) {
 
   try {
     await submitViaJSONP(nameValue, igClean);
+
+    // Track konversi pendaftaran ke GTM dataLayer & GA4
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: "early_access_signup",
+      form_name: "Daftar Early Access",
+      source: "Dapur Sepekan Website",
+    });
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "generate_lead", {
+        event_category: "Early Access",
+        event_label: "Form Daftar Early Access",
+      });
+    }
 
     form.reset();
     if (successEl) {
