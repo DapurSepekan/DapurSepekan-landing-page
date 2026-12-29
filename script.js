@@ -1082,6 +1082,11 @@ async function handleS5FormSubmit(ev) {
         event_label: "Form Daftar Early Access",
       });
     }
+    if (typeof window.fbq === "function") {
+      window.fbq("track", "Lead", {
+        content_name: "Daftar Early Access",
+      });
+    }
 
     form.reset();
     if (successEl) {
