@@ -19,7 +19,7 @@ const CONTENT = {
     instagram: "@dapursepekan",
     instagramUrl: "https://instagram.com/dapursepekan",
     facebook: "@dapursepekan",
-    facebookUrl: "https://facebook.com/dapursepekan",
+    facebookUrl: "https://www.facebook.com/profile.php?id=61597854338479",
     email: "dsepekan@gmail.com",
   },
 
@@ -412,7 +412,7 @@ const CONTENT = {
     socialTitle: "SOCIAL",
     socials: [
       { platform: "instagram", label: "@dapursepekan", href: "https://instagram.com/dapursepekan" },
-      { platform: "facebook",  label: "@dapursepekan", href: "https://facebook.com/dapursepekan" },
+      { platform: "facebook",  label: "@dapursepekan", href: "https://www.facebook.com/profile.php?id=61597854338479" },
     ],
     contactTitle: "KONTAK",
     email: "dsepekan@gmail.com",
