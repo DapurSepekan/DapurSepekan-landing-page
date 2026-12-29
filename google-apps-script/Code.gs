@@ -84,12 +84,16 @@ function doGet(e) {
 
   var nama     = (params.nama     || "").toString().trim();
   var username = (params.username || "").toString().trim();
+  var paket    = (params.paket    || "-").toString().trim();
+  var area     = (params.area     || "-").toString().trim();
   var sumber   = (params.sumber   || "Dapur Sepekan Website").toString().trim();
 
   // Batasi panjang untuk mencegah penyalahgunaan
   if (nama.length > 100) {
     return respond({ status: "error", message: "Nama terlalu panjang (maks 100 karakter)." });
   }
+  if (paket.length > 100) paket = paket.substring(0, 100);
+  if (area.length > 60)   area  = area.substring(0, 60);
   if (sumber.length > 100) {
     sumber = sumber.substring(0, 100);
   }
@@ -124,31 +128,43 @@ function doGet(e) {
     var ss    = SpreadsheetApp.openById(SPREADSHEET_ID);
     var sheet = ss.getSheetByName(SHEET_NAME);
 
+    var HEADERS = ["Timestamp", "Nama", "Username Instagram", "Sumber", "Status Lead", "Rencana Paket", "Area"];
+
     // Buat tab Leads jika belum ada (setup otomatis pertama kali)
     if (!sheet) {
       sheet = ss.insertSheet(SHEET_NAME);
-      sheet.appendRow(["Timestamp", "Nama", "Username Instagram", "Sumber", "Status Lead"]);
-      var headerRange = sheet.getRange(1, 1, 1, 5);
+      sheet.appendRow(HEADERS);
+      var headerRange = sheet.getRange(1, 1, 1, HEADERS.length);
       headerRange.setFontWeight("bold");
-      headerRange.setBackground("#1B2A4A");
+      headerRange.setBackground("#0B2D6B");
       headerRange.setFontColor("#FFFFFF");
       sheet.setFrozenRows(1);
       sheet.setColumnWidth(1, 180);
       sheet.setColumnWidth(2, 180);
-      sheet.setColumnWidth(3, 200);
-      sheet.setColumnWidth(4, 220);
-      sheet.setColumnWidth(5, 120);
+      sheet.setColumnWidth(3, 190);
+      sheet.setColumnWidth(4, 210);
+      sheet.setColumnWidth(5, 110);
+      sheet.setColumnWidth(6, 250);
+      sheet.setColumnWidth(7, 170);
+    } else if (sheet.getLastColumn() < HEADERS.length) {
+      // Upgrade header otomatis tanpa menghapus data lama (kolom F & G)
+      sheet.getRange(1, 6, 1, 2).setValues([["Rencana Paket", "Area"]])
+        .setFontWeight("bold")
+        .setBackground("#0B2D6B")
+        .setFontColor("#FFFFFF");
+      sheet.setColumnWidth(6, 250);
+      sheet.setColumnWidth(7, 170);
     }
 
     // ← Ini satu-satunya titik yang dianggap "data berhasil tersimpan"
     var now = new Date();
-    sheet.appendRow([now, nama, username, sumber, "New"]);
+    sheet.appendRow([now, nama, username, sumber, "New", paket, area]);
 
     // Kirim notifikasi email otomatis ke tim (dibungkus try/catch agar
     // tidak menggagalkan penyimpanan ke Sheet jika kuota email habis)
     try {
       var totalLeads = Math.max(1, sheet.getLastRow() - 1);
-      sendLeadNotificationEmail(now, nama, username, sumber, totalLeads, ss.getUrl());
+      sendLeadNotificationEmail(now, nama, username, paket, area, sumber, totalLeads, ss.getUrl());
     } catch (mailErr) {
       Logger.log("Email notification warning: " + mailErr.toString());
     }
@@ -157,7 +173,7 @@ function doGet(e) {
     return respond({
       status:  "success",
       message: "Pendaftaran berhasil!",
-      data:    { nama: nama, username: username }
+      data:    { nama: nama, username: username, paket: paket, area: area }
     });
 
   } catch (err) {
@@ -216,7 +232,7 @@ function setupSheet() {
  * sendLeadNotificationEmail — Kirim email notifikasi otomatis setiap ada
  * pendaftar Early Access baru via MailApp bawaan Google Apps Script.
  */
-function sendLeadNotificationEmail(timestamp, nama, username, sumber, totalLeads, sheetUrl) {
+function sendLeadNotificationEmail(timestamp, nama, username, paket, area, sumber, totalLeads, sheetUrl) {
   if (!NOTIFY_EMAILS || NOTIFY_EMAILS.trim() === "") return;
 
   var formattedTime = Utilities.formatDate(
@@ -234,6 +250,8 @@ function sendLeadNotificationEmail(timestamp, nama, username, sumber, totalLeads
     "Ada pendaftar Early Access baru dari website!\n\n" +
     "Nama               : " + nama + "\n" +
     "Username Instagram : " + username + " (" + igLink + ")\n" +
+    "Rencana Paket      : " + paket + "\n" +
+    "Area Domisili      : " + area + "\n" +
     "Waktu Daftar       : " + formattedTime + "\n" +
     "Sumber             : " + sumber + "\n" +
     "Total Pendaftar    : " + totalLeads + "\n\n" +
@@ -249,6 +267,8 @@ function sendLeadNotificationEmail(timestamp, nama, username, sumber, totalLeads
         "<table style='width:100%;border-collapse:collapse;font-size:14px;'>" +
           "<tr><td style='padding:8px 0;color:#6B7280;width:155px;'>Nama</td><td style='padding:8px 0;font-weight:700;color:#0B2D6B;'>" + escapeHtml_(nama) + "</td></tr>" +
           "<tr><td style='padding:8px 0;color:#6B7280;'>Instagram</td><td style='padding:8px 0;font-weight:700;'><a href='" + igLink + "' style='color:#FF7A00;text-decoration:none;'>" + escapeHtml_(username) + "</a></td></tr>" +
+          "<tr><td style='padding:8px 0;color:#6B7280;'>Rencana Paket</td><td style='padding:8px 0;font-weight:700;color:#0B2D6B;'>" + escapeHtml_(paket) + "</td></tr>" +
+          "<tr><td style='padding:8px 0;color:#6B7280;'>Area Domisili</td><td style='padding:8px 0;font-weight:700;color:#0B2D6B;'>" + escapeHtml_(area) + "</td></tr>" +
           "<tr><td style='padding:8px 0;color:#6B7280;'>Waktu Daftar</td><td style='padding:8px 0;color:#1F2937;'>" + formattedTime + "</td></tr>" +
           "<tr><td style='padding:8px 0;color:#6B7280;'>Sumber</td><td style='padding:8px 0;color:#1F2937;'>" + escapeHtml_(sumber) + "</td></tr>" +
           "<tr><td style='padding:8px 0;color:#6B7280;'>Total Leads</td><td style='padding:8px 0;font-weight:700;color:#0B2D6B;'>" + totalLeads + " pendaftar</td></tr>" +

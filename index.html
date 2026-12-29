@@ -402,35 +402,73 @@
           <div class="s5-submit-error" id="s5-submit-error" role="alert" aria-live="polite"></div>
 
           <form id="s5-early-access-form" novalidate aria-label="Formulir Early Access">
-            <div class="s5-field">
-              <label class="s5-label" for="s5-input-name">Nama</label>
-              <input
-                type="text"
-                id="s5-input-name"
-                name="nama"
-                class="s5-input"
-                placeholder="Nama lengkap kamu"
-                autocomplete="name"
-                aria-required="true"
-                aria-describedby="s5-error-name"
-              />
-              <span class="s5-field-error" id="s5-error-name" role="alert"></span>
+            <div class="s5-field-row">
+              <div class="s5-field">
+                <label class="s5-label" for="s5-input-name">Nama</label>
+                <input
+                  type="text"
+                  id="s5-input-name"
+                  name="nama"
+                  class="s5-input"
+                  placeholder="Nama lengkap kamu"
+                  autocomplete="name"
+                  aria-required="true"
+                  aria-describedby="s5-error-name"
+                />
+                <span class="s5-field-error" id="s5-error-name" role="alert"></span>
+              </div>
+
+              <div class="s5-field">
+                <label class="s5-label" for="s5-input-instagram">Username Instagram</label>
+                <input
+                  type="text"
+                  id="s5-input-instagram"
+                  name="username"
+                  class="s5-input"
+                  placeholder="@username_instagram"
+                  autocomplete="off"
+                  aria-required="true"
+                  aria-describedby="s5-error-ig"
+                  inputmode="text"
+                />
+                <span class="s5-field-error" id="s5-error-ig" role="alert"></span>
+              </div>
             </div>
 
             <div class="s5-field">
-              <label class="s5-label" for="s5-input-instagram">Username Instagram</label>
-              <input
-                type="text"
-                id="s5-input-instagram"
-                name="username"
-                class="s5-input"
-                placeholder="@username_instagram"
-                autocomplete="off"
+              <label class="s5-label" for="s5-input-paket">Rencana Paket</label>
+              <select
+                id="s5-input-paket"
+                name="paket"
+                class="s5-input s5-select"
                 aria-required="true"
-                aria-describedby="s5-error-ig"
-                inputmode="text"
-              />
-              <span class="s5-field-error" id="s5-error-ig" role="alert"></span>
+                aria-describedby="s5-error-paket"
+              >
+                <option value="" disabled selected>Pilih rencana paket kamu</option>
+                <option value="Paket Solo – 1 Minggu (1 Pax)">Paket Solo – 1 Minggu (1 Pax) · Rp187.500</option>
+                <option value="Paket Solo – 1 Bulan (1 Pax)">Paket Solo – 1 Bulan (1 Pax) · Rp700.000</option>
+                <option value="Paket Solo – 3 Bulan (1 Pax)">Paket Solo – 3 Bulan (1 Pax) · Rp1.950.000 (Terpopuler)</option>
+                <option value="Paket Family – 1 Minggu (4 Pax)">Paket Family – 1 Minggu (4 Pax) · Rp700.000</option>
+                <option value="Paket Family – 1 Bulan (4 Pax)">Paket Family – 1 Bulan (4 Pax) · Rp2.600.000 (Terpopuler)</option>
+                <option value="Paket Family – 3 Bulan (4 Pax)">Paket Family – 3 Bulan (4 Pax) · Rp7.200.000</option>
+              </select>
+              <span class="s5-field-error" id="s5-error-paket" role="alert"></span>
+            </div>
+
+            <div class="s5-field">
+              <label class="s5-label" for="s5-input-area">Area Domisili</label>
+              <select
+                id="s5-input-area"
+                name="area"
+                class="s5-input s5-select"
+                aria-required="true"
+                aria-describedby="s5-error-area"
+              >
+                <option value="" disabled selected>Pilih area kamu</option>
+                <option value="Tangerang Selatan">Tangerang Selatan</option>
+                <option value="Gading Serpong">Gading Serpong</option>
+              </select>
+              <span class="s5-field-error" id="s5-error-area" role="alert"></span>
             </div>
 
             <button type="submit" class="s5-submit-btn" id="s5-submit-btn">

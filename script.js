@@ -357,7 +357,7 @@ function renderPackages() {
               <span class="paket-card__total-label">Total Paket</span>
               <span class="paket-card__total-value">${pkg.priceTotal}</span>
             </div>
-            <a href="${packages.ctaLink}" class="btn btn--primary paket-card__cta">
+            <a href="${packages.ctaLink}" class="btn btn--primary paket-card__cta" data-select-paket="${pkg.title} (${pkg.paxBadge.split(" ·")[0]})">
               ${packages.ctaLabel}
             </a>
           </div>
@@ -982,6 +982,13 @@ function initAreaTabs() {
       "https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d31698!2d106.628!3d-6.241!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sid!2sid!4v1700000000001",
   };
 
+  const AREA_LABELS = {
+    tangsel: "Tangerang Selatan",
+    "gading-serpong": "Gading Serpong",
+  };
+
+  const areaSelect = document.getElementById("s5-input-area");
+
   tabs.forEach((tab) => {
     tab.addEventListener("click", () => {
       const key = tab.dataset.area;
@@ -993,7 +1000,23 @@ function initAreaTabs() {
       if (mapIframe && AREA_MAP_URLS[key] && mapIframe.src !== AREA_MAP_URLS[key]) {
         mapIframe.src = AREA_MAP_URLS[key];
       }
+      if (areaSelect && AREA_LABELS[key]) {
+        areaSelect.value = AREA_LABELS[key];
+        clearS5FieldError(areaSelect);
+      }
     });
+  });
+
+  // Auto-select rencana paket saat user klik "Pilih Paket Ini" di kartu paket
+  const paketSelect = document.getElementById("s5-input-paket");
+  document.addEventListener("click", (ev) => {
+    const cta = ev.target.closest("[data-select-paket]");
+    if (!cta || !paketSelect) return;
+    const desired = cta.dataset.selectPaket;
+    if (desired) {
+      paketSelect.value = desired;
+      clearS5FieldError(paketSelect);
+    }
   });
 }
 
@@ -1011,6 +1034,12 @@ function initSection5Form() {
     }
   });
 
+  form.addEventListener("change", (ev) => {
+    if (ev.target.classList.contains("s5-input")) {
+      clearS5FieldError(ev.target);
+    }
+  });
+
   form.addEventListener("submit", handleS5FormSubmit);
 }
 
@@ -1020,12 +1049,16 @@ async function handleS5FormSubmit(ev) {
   const form = ev.currentTarget;
   const nameInput = document.getElementById("s5-input-name");
   const igInput = document.getElementById("s5-input-instagram");
+  const paketInput = document.getElementById("s5-input-paket");
+  const areaInput = document.getElementById("s5-input-area");
   const submitBtn = document.getElementById("s5-submit-btn");
   const errorBox = document.getElementById("s5-submit-error");
   const successEl = document.getElementById("s5-success-msg");
 
   clearS5FieldError(nameInput);
   clearS5FieldError(igInput);
+  if (paketInput) clearS5FieldError(paketInput);
+  if (areaInput) clearS5FieldError(areaInput);
   if (errorBox) {
     errorBox.classList.remove("visible");
     errorBox.textContent = "";
@@ -1038,6 +1071,8 @@ async function handleS5FormSubmit(ev) {
   const nameValue = nameInput.value.trim();
   const igRaw = igInput.value.trim();
   const igClean = igRaw.replace(/^@+/, "");
+  const paketValue = paketInput ? paketInput.value.trim() : "";
+  const areaValue = areaInput ? areaInput.value.trim() : "";
   const igRegex = /^[a-zA-Z0-9._]{1,30}$/;
   let valid = true;
 
@@ -1061,30 +1096,44 @@ async function handleS5FormSubmit(ev) {
     valid = false;
   }
 
+  if (paketInput && !paketValue) {
+    showS5FieldError(paketInput, "s5-error-paket", "Pilih salah satu rencana paket terlebih dahulu.");
+    valid = false;
+  }
+
+  if (areaInput && !areaValue) {
+    showS5FieldError(areaInput, "s5-error-area", "Pilih area domisili kamu terlebih dahulu.");
+    valid = false;
+  }
+
   if (!valid) return;
 
   submitBtn.disabled = true;
   submitBtn.textContent = "Mengirim...";
 
   try {
-    await submitViaJSONP(nameValue, igClean);
+    await submitViaJSONP(nameValue, igClean, paketValue, areaValue);
 
-    // Track konversi pendaftaran ke GTM dataLayer & GA4
+    // Track konversi pendaftaran ke GTM dataLayer, GA4 & Meta Pixel
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({
       event: "early_access_signup",
       form_name: "Daftar Early Access",
       source: "Dapur Sepekan Website",
+      selected_package: paketValue,
+      service_area: areaValue,
     });
     if (typeof window.gtag === "function") {
       window.gtag("event", "generate_lead", {
         event_category: "Early Access",
-        event_label: "Form Daftar Early Access",
+        event_label: paketValue || "Form Daftar Early Access",
+        service_area: areaValue,
       });
     }
     if (typeof window.fbq === "function") {
       window.fbq("track", "Lead", {
-        content_name: "Daftar Early Access",
+        content_name: paketValue || "Daftar Early Access",
+        content_category: areaValue,
       });
     }
 
@@ -1107,7 +1156,7 @@ async function handleS5FormSubmit(ev) {
   }
 }
 
-function submitViaJSONP(nama, username) {
+function submitViaJSONP(nama, username, paket, area) {
   return new Promise((resolve, reject) => {
     const cbName = "dsS5cb_" + Date.now() + "_" + Math.floor(Math.random() * 9999);
     let timerId;
@@ -1139,6 +1188,8 @@ function submitViaJSONP(nama, username) {
       callback: cbName,
       nama,
       username,
+      paket: paket || "-",
+      area: area || "-",
       sumber: "Dapur Sepekan Website",
     });
 
