@@ -227,7 +227,7 @@
     <div class="paket-sticky-outer" id="paket-sticky-outer">
       <div class="paket-sticky-frame" id="paket-sticky-frame">
 
-        <!-- Header compact di atas horizontal stage -->
+        <!-- Header compact di atas horizontal stage (tanpa angka page) -->
         <div class="paket-header container">
           <div class="paket-header__text">
             <p class="paket-header__eyebrow" id="paket-eyebrow">Pilihan Paket</p>
@@ -235,33 +235,55 @@
               Pilih Paket yang Tepat untuk Keluarga Kamu
             </h2>
           </div>
-          <div class="paket-header__counter" aria-live="polite">
-            <span class="paket-counter__current" id="paket-counter-current">01</span>
-            <span class="paket-counter__sep">/</span>
-            <span class="paket-counter__total">06</span>
-          </div>
         </div>
 
         <!-- Viewport & Horizontal Track -->
         <div class="paket-viewport" id="paket-viewport">
           <div class="paket-track" id="paket-track" role="list">
-            <!-- 6 kartu paket (01–06) dirender oleh script.js -->
+            <!-- 6 kartu paket dirender oleh script.js -->
           </div>
         </div>
 
-        <!-- Progress bar & indikator klik (01–06) -->
+        <!-- Progress bar, tombol panah kiri-kanan & indikator klik -->
         <div class="paket-controls container">
           <div class="paket-progress">
             <div class="paket-progress__track" aria-hidden="true">
               <div class="paket-progress__fill" id="paket-progress-fill"></div>
             </div>
           </div>
-          <div class="paket-dots" id="paket-dots" role="tablist" aria-label="Navigasi kartu paket">
-            <!-- 6 tombol indikator dirender oleh script.js -->
+
+          <div class="paket-nav-group">
+            <button
+              type="button"
+              class="paket-arrow paket-arrow--prev"
+              id="paket-prev-btn"
+              aria-label="Paket sebelumnya"
+              disabled
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+
+            <div class="paket-dots" id="paket-dots" role="tablist" aria-label="Navigasi kartu paket">
+              <!-- 6 tombol indikator dirender oleh script.js -->
+            </div>
+
+            <button
+              type="button"
+              class="paket-arrow paket-arrow--next"
+              id="paket-next-btn"
+              aria-label="Paket berikutnya"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
           </div>
+
           <p class="paket-scroll-hint" aria-hidden="true">
-            <span class="paket-hint--desktop">Scroll ke bawah untuk melihat semua paket</span>
-            <span class="paket-hint--mobile">Geser ke samping untuk melihat paket lain</span>
+            <span class="paket-hint--desktop">Scroll ke bawah atau klik panah untuk melihat paket</span>
+            <span class="paket-hint--mobile">Geser atau klik panah untuk melihat paket</span>
           </p>
         </div>
 
@@ -337,7 +359,7 @@
           <p class="s5-eyebrow">JANGKAUAN PENGIRIMAN</p>
           <h2 class="s5-map-title">Area Layanan Kami</h2>
           <p class="s5-map-desc">
-            Dapur Sepekan berencana hadir di wilayah Tangerang Selatan dan Gading Serpong.
+            Dapur Sepekan berencana hadir di wilayah Gading Serpong, Alam Sutera, BSD, dan Bintaro.
           </p>
 
           <div class="s5-area-chips" role="tablist" aria-label="Pilih fokus area layanan pada peta">
@@ -346,24 +368,48 @@
               class="s5-chip is-active"
               role="tab"
               aria-selected="true"
-              data-area="tangsel"
+              data-area="gading-serpong"
             >
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" />
               </svg>
-              <span>Tangerang Selatan</span>
+              <span>Gading Serpong</span>
             </button>
             <button
               type="button"
               class="s5-chip"
               role="tab"
               aria-selected="false"
-              data-area="gading-serpong"
+              data-area="alam-sutera"
             >
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" />
               </svg>
-              <span>Gading Serpong</span>
+              <span>Alam Sutera</span>
+            </button>
+            <button
+              type="button"
+              class="s5-chip"
+              role="tab"
+              aria-selected="false"
+              data-area="bsd"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" />
+              </svg>
+              <span>BSD</span>
+            </button>
+            <button
+              type="button"
+              class="s5-chip"
+              role="tab"
+              aria-selected="false"
+              data-area="bintaro"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" />
+              </svg>
+              <span>Bintaro</span>
             </button>
           </div>
 
@@ -371,11 +417,11 @@
             <iframe
               id="s5-map-iframe"
               class="s5-map-iframe"
-              title="Peta Area Layanan Dapur Sepekan — Tangerang Selatan dan Gading Serpong"
+              title="Peta Area Layanan Dapur Sepekan — Gading Serpong, Alam Sutera, BSD, dan Bintaro"
               loading="lazy"
               allowfullscreen
               referrerpolicy="no-referrer-when-downgrade"
-              src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d63392!2d106.665!3d-6.290!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sid!2sid!4v1700000000000"
+              src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d31698!2d106.628!3d-6.241!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sid!2sid!4v1700000000001"
             ></iframe>
           </div>
         </div>
@@ -460,8 +506,10 @@
                 aria-describedby="s5-error-area"
               >
                 <option value="" disabled selected>Pilih area kamu</option>
-                <option value="Tangerang Selatan">Tangerang Selatan</option>
                 <option value="Gading Serpong">Gading Serpong</option>
+                <option value="Alam Sutera">Alam Sutera</option>
+                <option value="BSD">BSD</option>
+                <option value="Bintaro">Bintaro</option>
               </select>
               <span class="s5-field-error" id="s5-error-area" role="alert"></span>
             </div>

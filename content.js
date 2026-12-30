@@ -96,7 +96,7 @@ const CONTENT = {
         animClass: "usp-icon--float-lock",
         title: "KEMASAN VAKUM HIGIENIS",
         description:
-          "Dikemas kedap udara dalam format Chilled atau Frozen agar kualitas, rasa, dan kesegaran makanan tetap terjaga.",
+          "Dikemas kedap udara dalam format Frozen agar kualitas, rasa, dan kesegaran makanan tetap terjaga.",
       },
       {
         iconId: "usp-warm-pot",
@@ -110,28 +110,28 @@ const CONTENT = {
         animClass: "usp-icon--pulse",
         title: "HEMAT WAKTU & BIAYA",
         description:
-          "Bebas repot belanja harian dan memotong bahan, lebih efisien untuk rutinitas dibanding jajan atau makan di luar.",
+          "Bebas repot belanja harian dan menyiapkan bahan masakan, lebih efisien untuk rutinitas dibanding jajan atau makan di luar.",
       },
     ],
   },
 
   // ============================================================
-  //  PILIHAN PAKET — 6 Kartu Sticky Horizontal Scroll (01–06)
+  //  PILIHAN PAKET — 6 Kartu Sticky Horizontal Scroll + Panah Kiri-Kanan
   // ============================================================
   packages: {
     eyebrow: "Pilihan Paket",
     title: "Pilih Paket yang Tepat untuk Keluarga Kamu",
-    subtitle: "5 variasi menu per minggu · Format Chilled & Frozen · Dikirim langsung ke rumah",
+    subtitle: "Paket mingguan untuk 5 hari · Format Frozen · Dikirim langsung ke rumah",
+    imageDisclaimer:
+      "*Foto hanya ilustrasi ya. Menu berganti tiap minggu, jadi isi paket yang kamu terima bisa berbeda.",
     referencePrice: "Rp37.500",
     ctaLabel: "Pilih Paket Ini",
     ctaLink: "#area-layanan",
 
     items: [
       {
-        number: "01",
         id: "solo-1w",
-        category: "Paket Solo",
-        paxBadge: "1 Pax · per hari",
+        selectValue: "Paket Solo – 1 Minggu (1 Pax)",
         title: "Paket Solo – 1 Minggu",
         duration: "1 Minggu",
         priceStrike: null,
@@ -140,19 +140,15 @@ const CONTENT = {
         isPopular: false,
         image: "assets/paket-solo-1m.jpg",
         imageAlt: "Paket Solo 1 Minggu (1 Pax) Dapur Sepekan",
-        description:
-          "Cocok untuk kamu yang ingin mencoba Dapur Sepekan selama satu minggu penuh tanpa komitmen jangka panjang.",
         benefits: [
-          "1 porsi per hari · 5 variasi menu per minggu",
-          "Tanpa komitmen jangka panjang",
-          "Variasi menu harian rumahan",
+          "Paket mingguan untuk 5 hari.",
+          "Porsi single dengan 3 variasi menu per harinya.",
+          "Variasi menu terdiri dari protein hewani, nabati dan sayuran.",
         ],
       },
       {
-        number: "02",
         id: "solo-1m",
-        category: "Paket Solo",
-        paxBadge: "1 Pax · per hari",
+        selectValue: "Paket Solo – 1 Bulan (1 Pax)",
         title: "Paket Solo – 1 Bulan",
         duration: "1 Bulan",
         priceStrike: "Rp37.500",
@@ -161,19 +157,15 @@ const CONTENT = {
         isPopular: false,
         image: "assets/paket-solo-1b.jpg",
         imageAlt: "Paket Solo 1 Bulan (1 Pax) Dapur Sepekan",
-        description:
-          "Hemat lebih banyak dengan berlangganan sebulan penuh. Praktis untuk rutinitas kerja harian kamu.",
         benefits: [
-          "1 porsi per hari · 5 variasi menu per minggu",
-          "Lebih hemat dari paket mingguan",
-          "Variasi menu mingguan berganti",
+          "Paket mingguan untuk 5 hari.",
+          "Porsi single dengan 3 variasi menu per harinya.",
+          "Variasi menu terdiri dari protein hewani, nabati dan sayuran.",
         ],
       },
       {
-        number: "03",
         id: "solo-3m",
-        category: "Paket Solo",
-        paxBadge: "1 Pax · per hari",
+        selectValue: "Paket Solo – 3 Bulan (1 Pax)",
         title: "Paket Solo – 3 Bulan",
         duration: "3 Bulan",
         priceStrike: "Rp37.500",
@@ -182,19 +174,15 @@ const CONTENT = {
         isPopular: true,
         image: "assets/paket-solo-3b.jpg",
         imageAlt: "Paket Solo 3 Bulan (1 Pax) Dapur Sepekan — Terpopuler",
-        description:
-          "Harga terbaik untuk kamu yang sudah yakin dengan gaya hidup meal prep mingguan yang praktis dan sehat.",
         benefits: [
-          "1 porsi per hari · 5 variasi menu per minggu",
-          "Harga per porsi paling hemat untuk Solo",
-          "Komitmen terbaik untuk kebiasaan makan sehat",
+          "Paket mingguan untuk 5 hari.",
+          "Porsi single dengan 3 variasi menu per harinya.",
+          "Variasi menu terdiri dari protein hewani, nabati dan sayuran.",
         ],
       },
       {
-        number: "04",
         id: "family-1w",
-        category: "Paket Family",
-        paxBadge: "4 Pax · per hari",
+        selectValue: "Paket Family – 1 Minggu (4 Pax)",
         title: "Paket Family – 1 Minggu",
         duration: "1 Minggu",
         priceStrike: "Rp37.500",
@@ -203,19 +191,15 @@ const CONTENT = {
         isPopular: false,
         image: "assets/paket-family-1m.jpg",
         imageAlt: "Paket Family 1 Minggu (4 Pax) Dapur Sepekan",
-        description:
-          "Paket keluarga mingguan untuk kamu yang baru ingin mencoba layanan Dapur Sepekan bersama seluruh keluarga.",
         benefits: [
-          "4 porsi per hari · 5 variasi menu per minggu",
-          "Cocok untuk keluarga kecil & urban",
-          "Variasi menu harian disukai semua anggota keluarga",
+          "Paket mingguan untuk 5 hari.",
+          "Porsi untuk 4 orang dengan 3 variasi menu per harinya.",
+          "Variasi menu terdiri dari protein hewani, nabati dan sayuran.",
         ],
       },
       {
-        number: "05",
         id: "family-1m",
-        category: "Paket Family",
-        paxBadge: "4 Pax · per hari",
+        selectValue: "Paket Family – 1 Bulan (4 Pax)",
         title: "Paket Family – 1 Bulan",
         duration: "1 Bulan",
         priceStrike: "Rp37.500",
@@ -224,19 +208,15 @@ const CONTENT = {
         isPopular: true,
         image: "assets/paket-family-1b.jpg",
         imageAlt: "Paket Family 1 Bulan (4 Pax) Dapur Sepekan — Terpopuler",
-        description:
-          "Pilihan terpopuler untuk keluarga yang menginginkan konsistensi makanan rumahan bergizi setiap pekan.",
         benefits: [
-          "4 porsi per hari · 5 variasi menu per minggu",
-          "Lebih hemat dari paket mingguan",
-          "Paling banyak dipilih keluarga",
+          "Paket mingguan untuk 5 hari.",
+          "Porsi untuk 4 orang dengan 3 variasi menu per harinya.",
+          "Variasi menu terdiri dari protein hewani, nabati dan sayuran.",
         ],
       },
       {
-        number: "06",
         id: "family-3m",
-        category: "Paket Family",
-        paxBadge: "4 Pax · per hari",
+        selectValue: "Paket Family – 3 Bulan (4 Pax)",
         title: "Paket Family – 3 Bulan",
         duration: "3 Bulan",
         priceStrike: "Rp37.500",
@@ -245,12 +225,10 @@ const CONTENT = {
         isPopular: false,
         image: "assets/paket-family-3b.jpg",
         imageAlt: "Paket Family 3 Bulan (4 Pax) Dapur Sepekan",
-        description:
-          "Nilai terbaik untuk keluarga yang siap beralih ke solusi makanan rumahan mingguan jangka panjang.",
         benefits: [
-          "4 porsi per hari · 5 variasi menu per minggu",
-          "Harga per porsi paling hemat (Rp30.000/pax)",
-          "Nilai terbaik untuk kebutuhan makan keluarga",
+          "Paket mingguan untuk 5 hari.",
+          "Porsi untuk 4 orang dengan 3 variasi menu per harinya.",
+          "Variasi menu terdiri dari protein hewani, nabati dan sayuran.",
         ],
       },
     ],
@@ -348,12 +326,12 @@ const CONTENT = {
       {
         question: "Berapa menu yang disiapkan per minggu?",
         answer:
-          "Setiap paket mencakup 5 hari menu per minggu (hari kerja Senin–Jumat). Variasi menu dirancang agar kamu dan keluarga tidak bosan.",
+          "Paket mingguan untuk 5 hari. Setiap paket mencakup 3 variasi menu per harinya, terdiri dari protein hewani, nabati dan sayuran. Variasi menu dirancang agar kamu dan keluarga tidak bosan.",
       },
       {
         question: "Di area mana saja Dapur Sepekan melayani pelanggan?",
         answer:
-          "Saat ini Dapur Sepekan berencana melayani pemesanan di wilayah Tangerang Selatan (Tangsel) dan Gading Serpong. Untuk sementara, layanan kami belum tersedia di luar area tersebut. Kami akan menginformasikan apabila cakupan layanan bertambah.",
+          "Saat ini Dapur Sepekan berencana melayani pemesanan di wilayah Gading Serpong, Alam Sutera, BSD, dan Bintaro. Untuk sementara, layanan kami belum tersedia di luar area tersebut. Kami akan menginformasikan apabila cakupan layanan bertambah.",
       },
       {
         question: "Bagaimana cara mendapatkan informasi saat Dapur Sepekan launching?",

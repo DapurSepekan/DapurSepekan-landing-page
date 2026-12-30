@@ -327,18 +327,10 @@ function renderPackages() {
     .map((pkg) => `
       <article class="paket-card${pkg.isPopular ? " paket-card--popular" : ""}" role="listitem" data-pkg-id="${pkg.id}">
         <div class="paket-card__info">
-          <div>
-            <div class="paket-card__top-meta">
-              <span class="paket-card__num">${pkg.number}</span>
-              <div class="paket-card__badges">
-                <span class="paket-card__cat-pill">${pkg.category} · ${pkg.paxBadge}</span>
-                ${pkg.isPopular ? `<span class="paket-card__popular-pill">TERPOPULER</span>` : ""}
-              </div>
-            </div>
+          <div class="paket-card__head">
+            ${pkg.isPopular ? `<span class="paket-card__popular-pill">TERPOPULER</span>` : ""}
             <h3 class="paket-card__title">${pkg.title}</h3>
           </div>
-
-          <p class="paket-card__desc">${pkg.description}</p>
 
           <div class="paket-card__pricing">
             ${pkg.priceStrike ? `<span class="paket-card__strike">${pkg.priceStrike}</span>` : ""}
@@ -357,7 +349,7 @@ function renderPackages() {
               <span class="paket-card__total-label">Total Paket</span>
               <span class="paket-card__total-value">${pkg.priceTotal}</span>
             </div>
-            <a href="${packages.ctaLink}" class="btn btn--primary paket-card__cta" data-select-paket="${pkg.title} (${pkg.paxBadge.split(" ·")[0]})">
+            <a href="${packages.ctaLink}" class="btn btn--primary paket-card__cta" data-select-paket="${pkg.selectValue}">
               ${packages.ctaLabel}
             </a>
           </div>
@@ -370,6 +362,7 @@ function renderPackages() {
             class="paket-card__img"
             loading="lazy"
           />
+          <p class="paket-card__photo-note">${packages.imageDisclaimer}</p>
         </div>
       </article>
     `)
@@ -709,7 +702,8 @@ function initPackagesStickyScroll() {
   const viewport = document.getElementById("paket-viewport");
   const track = document.getElementById("paket-track");
   const progressFill = document.getElementById("paket-progress-fill");
-  const counterEl = document.getElementById("paket-counter-current");
+  const prevBtn = document.getElementById("paket-prev-btn");
+  const nextBtn = document.getElementById("paket-next-btn");
   const dots = Array.from(document.querySelectorAll(".paket-dot"));
   const cards = Array.from(document.querySelectorAll(".paket-card"));
 
@@ -722,16 +716,32 @@ function initPackagesStickyScroll() {
     const clamped = Math.max(0, Math.min(totalCards - 1, idx));
     if (clamped !== currentIdx) {
       currentIdx = clamped;
-      if (counterEl) counterEl.textContent = String(clamped + 1).padStart(2, "0");
       dots.forEach((dot, i) => {
         dot.classList.toggle("is-active", i === clamped);
         dot.setAttribute("aria-selected", String(i === clamped));
       });
+      if (prevBtn) prevBtn.disabled = clamped === 0;
+      if (nextBtn) nextBtn.disabled = clamped === totalCards - 1;
     }
     if (progressFill && typeof progress === "number") {
       const minPct = 100 / totalCards;
       const pct = minPct + progress * (100 - minPct);
       progressFill.style.width = `${pct.toFixed(2)}%`;
+    }
+  };
+
+  const navigateToCard = (targetIdx) => {
+    const clamped = Math.max(0, Math.min(totalCards - 1, targetIdx));
+    if (window.innerWidth <= MOBILE_BREAKPOINT) {
+      const targetCard = cards[clamped];
+      if (targetCard) {
+        targetCard.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
+    } else {
+      const outerTop = outer.getBoundingClientRect().top + window.scrollY;
+      const scrollableDist = outer.offsetHeight - window.innerHeight;
+      const targetScrollY = outerTop + (clamped / (totalCards - 1)) * scrollableDist;
+      window.scrollTo({ top: targetScrollY, behavior: "smooth" });
     }
   };
 
@@ -773,6 +783,7 @@ function initPackagesStickyScroll() {
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", updateDesktopHorizontal, { passive: true });
   updateDesktopHorizontal();
+  if (currentIdx === -1) setActiveIndicator(0, 0);
 
   // Mobile native horizontal swipe sync
   viewport.addEventListener(
@@ -787,22 +798,17 @@ function initPackagesStickyScroll() {
     { passive: true }
   );
 
+  // Klik tombol panah kiri / kanan (Hybrid Desktop & Mobile)
+  if (prevBtn) {
+    prevBtn.addEventListener("click", () => navigateToCard(currentIdx - 1));
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => navigateToCard(currentIdx + 1));
+  }
+
   // Klik dot untuk loncat langsung ke kartu tertentu
   dots.forEach((dot) => {
-    dot.addEventListener("click", () => {
-      const idx = Number(dot.dataset.index);
-      if (window.innerWidth <= MOBILE_BREAKPOINT) {
-        const targetCard = cards[idx];
-        if (targetCard) {
-          targetCard.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-        }
-      } else {
-        const outerTop = outer.getBoundingClientRect().top + window.scrollY;
-        const scrollableDist = outer.offsetHeight - window.innerHeight;
-        const targetScrollY = outerTop + (idx / (totalCards - 1)) * scrollableDist;
-        window.scrollTo({ top: targetScrollY, behavior: "smooth" });
-      }
-    });
+    dot.addEventListener("click", () => navigateToCard(Number(dot.dataset.index)));
   });
 }
 
@@ -1002,15 +1008,21 @@ function initAreaTabs() {
   if (!tabs.length) return;
 
   const AREA_MAP_URLS = {
-    tangsel:
-      "https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d63392!2d106.665!3d-6.290!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sid!2sid!4v1700000000000",
     "gading-serpong":
       "https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d31698!2d106.628!3d-6.241!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sid!2sid!4v1700000000001",
+    "alam-sutera":
+      "https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d31698!2d106.654!3d-6.224!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sid!2sid!4v1700000000002",
+    bsd:
+      "https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d31698!2d106.652!3d-6.301!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sid!2sid!4v1700000000003",
+    bintaro:
+      "https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d31698!2d106.723!3d-6.277!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sid!2sid!4v1700000000004",
   };
 
   const AREA_LABELS = {
-    tangsel: "Tangerang Selatan",
     "gading-serpong": "Gading Serpong",
+    "alam-sutera": "Alam Sutera",
+    bsd: "BSD",
+    bintaro: "Bintaro",
   };
 
   const areaSelect = document.getElementById("s5-input-area");
